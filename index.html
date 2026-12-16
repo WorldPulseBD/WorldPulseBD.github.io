@@ -64,6 +64,9 @@
   .card .meta{color:var(--muted);font-size:.86rem}
   .card p{color:var(--muted);font-size:.95rem;flex:1}
   .card .more{color:var(--red);font-weight:700}
+  .card a.cover{display:block}
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a:hover{color:var(--red)}
   .empty{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:44px 22px;text-align:center;color:var(--muted)}
   .empty strong{display:block;color:var(--text);font-size:1.15rem;margin-bottom:6px}
 
@@ -378,19 +381,27 @@
       (!query || (field(r,'title') + ' ' + field(r,'summary') + ' ' + field(r,'area') +
                   ' ' + (r.title||'') + ' ' + (r.title_en||'')).toLowerCase().includes(query))
     );
-    cards.innerHTML = list.map(r => `
+    const isImg = u => /\.(png|jpe?g|webp|gif)(\?|$)/i.test(u || '');
+    cards.innerHTML = list.map(r => {
+      const cover = (r.image && safeUrl(r.image)) ? r.image
+        : (r.file_urls || []).find(u => safeUrl(u) && isImg(u));
+      const link = r.id ? 'post.html?id=' + encodeURIComponent(r.id) : (safeUrl(r.url) || '');
+      const full = String(field(r,'summary') || '');
+      const excerpt = full.length > 170 ? full.slice(0,170).trim() + '…' : full;
+      return `
       <article class="card">
-        ${r.image && safeUrl(r.image) ? `<img src="${safeUrl(r.image)}" alt="">` : ''}
+        ${cover ? (link
+          ? `<a class="cover" href="${esc(link)}"><img src="${safeUrl(cover)}" alt=""></a>`
+          : `<img src="${safeUrl(cover)}" alt="">`) : ''}
         <div class="body">
           <span class="tag">${d.cats[r.category] || d.news}</span>
-          <h3>${esc(field(r,'title'))}</h3>
+          <h3>${link ? `<a href="${esc(link)}">${esc(field(r,'title'))}</a>` : esc(field(r,'title'))}</h3>
           <div class="meta">${esc([field(r,'date'), field(r,'area')].filter(Boolean).join(' • '))}</div>
-          <p>${esc(field(r,'summary'))}</p>
-          ${r.url && safeUrl(r.url) ? `<a class="more" href="${safeUrl(r.url)}">${d.readMore}</a>` : ''}
-          ${(r.file_urls || []).filter(u => safeUrl(u)).map((u,i) =>
-            `<a class="more" href="${safeUrl(u)}" target="_blank" rel="noopener">${d.readMore} ${i+1}</a>`).join(' ')}
+          <p>${esc(excerpt)}</p>
+          ${link ? `<a class="more" href="${esc(link)}">${d.readMore}</a>` : ''}
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
     empty.hidden = list.length > 0;
     const titles = reports.slice(0,8).map(r => field(r,'title')).filter(Boolean);
     document.getElementById('ticker').classList.toggle('show', titles.length > 0);
