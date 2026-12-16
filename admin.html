@@ -758,6 +758,96 @@
       },'image/jpeg',0.9);
     };
   })();
+
+  // ---- Edit published posts ----
+  async function loadPublished(){
+    const box=document.getElementById('publishedList');
+    const {data,error}=await client.from('submissions').select('*')
+      .eq('status','approved').order('created_at',{ascending:false}).limit(50);
+    if(error){box.innerHTML='<p class="meta">তালিকা আনা যায়নি।</p>';return;}
+    if(!data.length){box.innerHTML='<p class="meta">এখনো কোনো পোস্ট প্রকাশিত হয়নি।</p>';return;}
+    box.innerHTML=data.map(r=>{
+      const img=(r.published_file_urls||[]).find(u=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(u));
+      return `<div style="border-bottom:1px solid var(--line);padding:12px 0">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            ${img?`<img src="${esc(img)}" alt="" style="width:110px;height:64px;object-fit:cover;border-radius:8px">`:''}
+            <div><span class="tag">${esc(catNames[r.category]||r.category)}</span>
+            <b>${esc(r.published_title_bn||r.published_title_en||'(শিরোনাম নেই)')}</b>
+            <div class="meta">${esc(r.published_date_bn||'')} ${r.published_area_bn?'• '+esc(r.published_area_bn):''}</div></div>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="ghost" type="button" data-edit="${r.id}">✏️ এডিট</button>
+            <button class="bad" type="button" data-del="${r.id}">মুছে ফেলুন</button>
+          </div>
+        </div>
+        <form data-editform="${r.id}" hidden style="margin-top:12px;border:1px solid #334155;border-radius:12px;padding:14px;background:#0f172a">
+          <label>বিভাগ <select name="category">
+            <option value="world" ${r.category==='world'?'selected':''}>বিশ্ব সংবাদ</option>
+            <option value="crime" ${r.category==='crime'?'selected':''}>ক্রাইম রিপোর্ট</option>
+            <option value="other" ${r.category==='other'?'selected':''}>অন্যান্য</option></select></label>
+          <label>শিরোনাম (বাংলা)<input type="text" name="tbn" maxlength="300" value="${esc(r.published_title_bn||'')}"></label>
+          <label>Title (English)<input type="text" name="ten" maxlength="300" value="${esc(r.published_title_en||'')}"></label>
+          <label>বিবরণ (বাংলা)<textarea name="sbn" maxlength="10000">${esc(r.published_summary_bn||'')}</textarea></label>
+          <label>Summary (English)<textarea name="sen" maxlength="10000">${esc(r.published_summary_en||'')}</textarea></label>
+          <label>এলাকা (বাংলা)<input type="text" name="abn" maxlength="200" value="${esc(r.published_area_bn||'')}"></label>
+          <label>Area (English)<input type="text" name="aen" maxlength="200" value="${esc(r.published_area_en||'')}"></label>
+          <label>নতুন ছবি (বদলাতে চাইলে) <input type="file" name="photo" accept="image/*"></label>
+          <div class="row" style="gap:8px">
+            <button class="primary" type="submit">💾 সংরক্ষণ করুন</button>
+            <button class="ghost" type="button" data-cancel="${r.id}">বাতিল</button>
+          </div>
+        </form>
+      </div>`;}).join('');
+    box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
+      const f=box.querySelector(`[data-editform="${b.dataset.edit}"]`); f.hidden=!f.hidden; });
+    box.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{
+      box.querySelector(`[data-editform="${b.dataset.cancel}"]`).hidden=true; });
+    box.querySelectorAll('[data-editform]').forEach(form=>{
+      form.addEventListener('submit',async e=>{
+        e.preventDefault();
+        const id=form.dataset.editform, fd=new FormData(form);
+        const btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='সংরক্ষণ হচ্ছে…';
+        try{
+          const upd={category:fd.get('category'),
+            published_title_bn:fd.get('tbn').trim()||null,
+            published_title_en:fd.get('ten').trim()||null,
+            published_summary_bn:fd.get('sbn').trim()||null,
+            published_summary_en:fd.get('sen').trim()||null,
+            published_area_bn:fd.get('abn').trim()||null,
+            published_area_en:fd.get('aen').trim()||null};
+          const photo=form.querySelector('input[name=photo]').files[0];
+          if(photo){
+            if(photo.size>50*1024*1024) throw new Error('big');
+            const dest='edit-'+id+'/'+Date.now()+'-'+photo.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-60);
+            const {error:upErr}=await client.storage.from('published').upload(dest,photo,{contentType:photo.type||undefined});
+            if(upErr) throw upErr;
+            const url=client.storage.from('published').getPublicUrl(dest).data.publicUrl;
+            const {data:row}=await client.from('submissions').select('published_file_urls').eq('id',id).single();
+            const old=(row&&row.published_file_urls)||[];
+            upd.published_file_urls=[url,...old.filter(u=>!/\.(jpe?g|png|webp|gif)(\?|$)/i.test(u))];
+          }
+          const {error}=await client.from('submissions').update(upd).eq('id',id);
+          if(error) throw error;
+          show('✅ পোস্ট এডিট সংরক্ষণ হয়েছে — ওয়েবসাইটে আপডেট দেখা যাবে।',true);
+          loadPublished();
+        }catch(err){ show('সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',false); btn.disabled=false; btn.textContent='💾 সংরক্ষণ করুন'; }
+      });
+    });
+    box.querySelectorAll('[data-del]').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='নিশ্চিত? আবার চাপুন';
+          setTimeout(()=>{btn.dataset.armed='';btn.textContent='মুছে ফেলুন';},4000);return;}
+        btn.disabled=true;
+        const {data:row}=await client.from('submissions').select('published_file_urls').eq('id',btn.dataset.del).single();
+        const paths=((row&&row.published_file_urls)||[]).map(u=>decodeURIComponent(u.split('/published/')[1]||'')).filter(Boolean);
+        if(paths.length) await client.storage.from('published').remove(paths);
+        const {error}=await client.from('submissions').delete().eq('id',btn.dataset.del);
+        if(error){show('মোছা যায়নি। আবার চেষ্টা করুন।',false);btn.disabled=false;return;}
+        show('পোস্টটি মুছে ফেলা হয়েছে।',true); loadPublished();
+      });
+    });
+  }
 </script>
 </body>
 </html>
