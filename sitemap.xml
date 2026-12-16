@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://worldpulsebd.github.io/</loc>
-    <changefreq>hourly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://worldpulsebd.github.io/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://worldpulsebd.github.io/submit.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+  <url><loc>https://worldpulsebd.github.io/</loc></url>
+  <url><loc>https://worldpulsebd.github.io/about.html</loc></url>
+  <url><loc>https://worldpulsebd.github.io/submit.html</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=deebcc49-a387-43bb-b1c4-bfa455624c62</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=fad88ae6-1cae-4ec3-9842-3c6f4c0417eb</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=6d952aea-7967-4d81-a878-56646c4eca8c</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=455a2917-4f7e-4b14-8439-32ffa205070b</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=aa8f0ad1-4af1-4e6e-ad1f-17c3717b8655</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=45bb17d1-7161-451c-9587-c9056230c84e</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=cd476d5b-25cc-4dc9-af51-c06853561a13</loc></url>
+  <url><loc>https://worldpulsebd.github.io/post.html?id=d983759b-35c6-4281-ba16-690ebc26feea</loc></url>
 </urlset>
