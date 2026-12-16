@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমাদেরকে তথ্য দিন — World Pulse</title>
+<meta name="description" content="বিশ্বের যেকোনো দেশ থেকে খবর, ভিডিও, অডিও, ছবি বা নথি পাঠান। Send news, video, audio, photos or documents from any country in the world.">
+<style>
+  :root{--red:#d8232a;--ink:#17181c;--muted:#5b6068;--line:#e5e7eb;--bg:#f6f7f9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6}
+  .topbar{background:#111318;color:#fff}
+  .topbar .wrap{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+  .brand img{width:40px;height:40px;border-radius:50%}
+  nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+  nav a{color:#e8eaee;text-decoration:none;font-weight:600;font-size:15px}
+  nav a.active{color:#fff;border-bottom:3px solid var(--red);padding-bottom:2px}
+  .lang{display:flex;gap:6px}
+  .lang button{background:transparent;color:#fff;border:1px solid #555;border-radius:999px;
+    padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
+  .lang button.active{background:var(--red);border-color:var(--red)}
+  main{padding:28px 16px 60px}
+  h1{font-size:28px;margin:0 0 8px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+  .warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:12px 14px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+  .step{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .step b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--red);
+    color:#fff;align-items:center;justify-content:center}
+  .step h3{margin:8px 0 4px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .submit-form{margin-top:18px;display:grid;gap:14px}
+  .submit-form label{font-weight:700;font-size:15px}
+  .submit-form .opt{font-weight:400;color:var(--muted);font-size:13px}
+  .submit-form input[type=text],.submit-form input[type=url],.submit-form textarea{
+    width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;
+    font:inherit;background:#fff;color:var(--ink)}
+  .submit-form textarea{min-height:90px;resize:vertical}
+  .cat-row{display:flex;flex-wrap:wrap;gap:8px}
+  .cat-row label{border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+    cursor:pointer;font-weight:600;background:#fff}
+  .cat-row input{accent-color:var(--red)}
+  .file-box{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#fff}
+  .file-box input{max-width:100%}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
+  .consent input{margin-top:4px;accent-color:var(--red);width:18px;height:18px}
+  .send-btn{background:var(--red);color:#fff;border:0;border-radius:999px;
+    padding:14px 28px;font:inherit;font-weight:800;cursor:pointer;font-size:16px}
+  .send-btn:disabled{opacity:.55;cursor:wait}
+  .form-status{border-radius:10px;padding:12px 14px;display:none}
+  .form-status.ok{display:block;background:#e8f7ee;border:1px solid #9fd8b4}
+  .form-status.err{display:block;background:#fdecec;border:1px solid #f3b3b3}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  footer{text-align:center;color:var(--muted);padding:24px 16px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.png" alt="">World Pulse</a>
+  <nav>
+    <a href="index.html" data-i18n="navHome">হোম</a>
+    <a href="submit.html" class="active" data-i18n="navInfo">আমাদেরকে তথ্য দিন</a>
+    <a href="index.html#about" data-i18n="navAbout">আমাদের সম্পর্কে</a>
+    <a href="index.html#contact" data-i18n="navContact">যোগাযোগ</a>
+  </nav>
+  <div class="lang">
+    <button id="langBn" type="button">বাংলা</button>
+    <button id="langEn" type="button">English</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <h1 data-i18n="submitTitle">খবর / ক্রাইম রিপোর্ট পাঠান</h1>
+  <div class="panel">
+    <p data-i18n="submitIntro"></p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-i18n="step1Title"></h3><p data-i18n="step1Text"></p></div>
+      <div class="step"><b>2</b><h3 data-i18n="step2Title"></h3><p data-i18n="step2Text"></p></div>
+      <div class="step"><b>3</b><h3 data-i18n="step3Title"></h3><p data-i18n="step3Text"></p></div>
+    </div>
+    <p class="warn" data-i18n="submitWarn"></p>
+      <form class="submit-form" id="submitForm">
+        <div>
+          <label data-i18n="fCategory">বিভাগ বেছে নিন</label>
+          <div class="cat-row" style="margin-top:8px">
+            <label><input type="radio" name="fcat" value="crime" checked> <span data-i18n="catCrime">ক্রাইম রিপোর্ট</span></label>
+            <label><input type="radio" name="fcat" value="world"> <span data-i18n="catWorld">বিশ্ব সংবাদ</span></label>
+            <label><input type="radio" name="fcat" value="other"> <span data-i18n="fOther">অন্যান্য</span></label>
+          </div>
+        </div>
+        <div class="file-box">
+          <label for="fFiles" data-i18n="fFiles">ভিডিও / অডিও / ছবি / নথি পাঠান</label>
+          <p class="opt" data-i18n="fFilesHint">টাইপ না করে শুধু ফাইল পাঠালেই হবে। সর্বোচ্চ ১০টি ফাইল, প্রতি ফাইল 50 MB পর্যন্ত।</p>
+          <input type="file" id="fFiles" multiple
+            accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+        </div>
+        <div>
+          <label for="fHeadline"><span data-i18n="fHeadline">শিরোনাম</span> <span class="opt" data-i18n="fOptional">(ঐচ্ছিক)</span></label>
+          <input type="text" id="fHeadline" maxlength="300">
+        </div>
+        <div>
+          <label for="fDetails"><span data-i18n="fDetails">বিস্তারিত</span> <span class="opt" data-i18n="fDetailsHint">(ঐচ্ছিক — লিখতে না চাইলে ভয়েস অডিও পাঠিয়ে দিন)</span></label>
+          <textarea id="fDetails" maxlength="10000"></textarea>
+        </div>
+        <div>
+          <label for="fCountry"><span data-i18n="fCountry">দেশ / শহর</span> <span class="opt" data-i18n="fOptional2">(ঐচ্ছিক)</span></label>
+          <input type="text" id="fCountry" maxlength="200">
+        </div>
+        <div>
+          <label for="fName"><span data-i18n="fName">আপনার নাম</span> <span class="opt" data-i18n="fOptional3">(ঐচ্ছিক)</span></label>
+          <input type="text" id="fName" maxlength="200">
+        </div>
+        <div>
+          <label for="fContact"><span data-i18n="fContact">যোগাযোগ (মোবাইল বা ইমেইল)</span> <span class="opt" data-i18n="fContactHint">(ঐচ্ছিক — শুধু যাচাইয়ের জন্য, প্রকাশ করা হবে না)</span></label>
+          <input type="text" id="fContact" maxlength="200">
+        </div>
+        <div>
+          <label for="fEvidence"><span data-i18n="fEvidence">প্রমাণ বা সূত্রের লিংক</span> <span class="opt" data-i18n="fOptional4">(থাকলে)</span></label>
+          <input type="url" id="fEvidence" maxlength="1000" placeholder="https://">
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" id="fConsent" required>
+          <span data-i18n="fConsent">আমি নিশ্চিত করছি, আমার জানামতে এই তথ্য সত্য, এবং যাচাইয়ের পর প্রকাশে আমি সম্মতি দিচ্ছি।</span></label>
+        <div class="form-status" id="formStatus" role="status"></div>
+        <button class="send-btn" type="submit" id="sendBtn" data-i18n="fSend">পাঠিয়ে দিন</button>
+      </form>
+  </div>
+</main>
+<footer>© <span id="year"></span> World Pulse</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+  const I18N = {
+    bn: {
+      title:'World Pulse — সত্য খবর, সবার আগে',
+      contactLabel:'যোগাযোগ:', tagline:'সত্য খবর, সবার আগে — ২৪/৭',
+      navHome:'হোম', navCrime:'ক্রাইম রিপোর্ট', navLatest:'সর্বশেষ খবর', navSubmit:'খবর পাঠান', navAbout:'আমাদের সম্পর্কে', navContact:'যোগাযোগ',
+      heroTitle:'পুরো বিশ্বের খবর,<br><span>এক জায়গায়</span>',
+      heroText:'World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।',
+      searchPh:'খবর বা রিপোর্ট খুঁজুন… যেমন: চুরি, মামলা, দুর্ঘটনা', searchBtn:'খুঁজুন',
+      catAll:'সব খবর', catCrime:'ক্রাইম রিপোর্ট', catWorld:'বিশ্ব সংবাদ',
+      latestTitle:'সর্বশেষ খবর ও রিপোর্ট',
+      emptyNone:'এখনো কোনো রিপোর্ট প্রকাশিত হয়নি', emptyNoMatch:'কিছু পাওয়া যায়নি',
+      emptyText:'শীঘ্রই এখানে যাচাই করা খবর ও ক্রাইম রিপোর্টের নথি প্রকাশ করা হবে। আমাদের Facebook পেজ ও YouTube চ্যানেলে চোখ রাখুন।',
+      crimeTitle:'ক্রাইম রিপোর্ট',
+      crimeText1:'এই বিভাগে অপরাধ-সংক্রান্ত ঘটনার যাচাই করা রিপোর্ট ও নথি প্রকাশ করা হবে — তারিখ ও এলাকা অনুযায়ী সাজানো, যাতে যে কেউ সহজে খুঁজে পেতে পারেন।',
+      crimeText2:'প্রকাশের আগে প্রতিটি নথি যাচাই করা হয়। অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয়, ব্যক্তিগত মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর ও বাড়ির ঠিকানার মতো সংবেদনশীল তথ্য প্রকাশ করা হয় না। কোনো তথ্য ভুল মনে হলে আমাদের ইমেইলে জানান, যাচাই করে সংশোধন করা হবে।',
+      submitTitle:'খবর / ক্রাইম রিপোর্ট পাঠান',
+      submitIntro:'বিশ্বের যেকোনো দেশ থেকে খবর বা অপরাধের তথ্য পাঠাতে পারেন। টাইপ করতে না চাইলে শুধু ভিডিও, অডিও, ছবি বা নথি পাঠিয়ে দিন। পাঠানো তথ্য সরাসরি ওয়েবসাইটে যাবে না — আগে যাচাই করা হবে, অনুমোদিত হলেই প্রকাশ করা হবে।',
+      step1Title:'পাঠিয়ে দিন', step1Text:'লিখে পাঠাতে পারেন, অথবা টাইপ না করে শুধু ভিডিও, অডিও, ছবি বা নথি আপলোড করে দিন। নাম দেওয়া বাধ্যতামূলক নয়।',
+      step2Title:'যাচাই', step2Text:'আমরা তথ্য যাচাই করব এবং সংবেদনশীল ব্যক্তিগত তথ্য থাকলে তা বাদ দেব।',
+      step3Title:'অনুমোদন ও প্রকাশ', step3Text:'অনুমোদিত হলেই রিপোর্টটি এই ওয়েবসাইটে বাংলা ও ইংরেজিতে প্রকাশ করা হবে।',
+      submitWarn:'জরুরি বিপদে নিজের দেশের জরুরি নম্বরে কল করুন। কারও মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর, বাড়ির ঠিকানা বা অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয় পাঠাবেন না।',
+      fCategory:'বিভাগ বেছে নিন', fOther:'অন্যান্য',
+      fFiles:'ভিডিও / অডিও / ছবি / নথি পাঠান',
+      fFilesHint:'টাইপ না করে শুধু ফাইল পাঠালেই হবে। সর্বোচ্চ ১০টি ফাইল, প্রতি ফাইল 50 MB পর্যন্ত।',
+      fHeadline:'শিরোনাম', fDetails:'বিস্তারিত',
+      fDetailsHint:'(ঐচ্ছিক — লিখতে না চাইলে ভয়েস অডিও পাঠিয়ে দিন)',
+      fCountry:'দেশ / শহর', fName:'আপনার নাম',
+      fContact:'যোগাযোগ (মোবাইল বা ইমেইল)',
+      fContactHint:'(ঐচ্ছিক — শুধু যাচাইয়ের জন্য, প্রকাশ করা হবে না)',
+      fEvidence:'প্রমাণ বা সূত্রের লিংক',
+      fOptional:'(ঐচ্ছিক)', fOptional2:'(ঐচ্ছিক)', fOptional3:'(ঐচ্ছিক)', fOptional4:'(থাকলে)',
+      fConsent:'আমি নিশ্চিত করছি, আমার জানামতে এই তথ্য সত্য, এবং যাচাইয়ের পর প্রকাশে আমি সম্মতি দিচ্ছি।',
+      fSend:'পাঠিয়ে দিন', fSending:'পাঠানো হচ্ছে…',
+      fNeedSomething:'অন্তত একটি ফাইল পাঠান, অথবা শিরোনাম/বিস্তারিত লিখুন।',
+      fTooMany:'সর্বোচ্চ ১০টি ফাইল পাঠানো যাবে।',
+      fTooBig:'একটি ফাইল 50 MB-এর বেশি বড়। ছোট করে আবার পাঠান।',
+      fDone:'ধন্যবাদ! আপনার তথ্য পৌঁছেছে। যাচাই ও অনুমোদনের পর ওয়েবসাইটে প্রকাশ করা হবে।',
+      fError:'দুঃখিত, পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+      aboutTitle:'আমাদের সম্পর্কে',
+      aboutText1:'World Pulse একটি বিশ্বব্যাপী সংবাদমাধ্যম। আমরা সারা বিশ্বের গুরুত্বপূর্ণ খবর, ব্রেকিং আপডেট এবং জনস্বার্থসংশ্লিষ্ট রিপোর্ট সহজ ভাষায় সবার কাছে পৌঁছে দিতে কাজ করি।',
+      aboutText2:'আমাদের খবর পাবেন এই ওয়েবসাইটে, Facebook পেজে এবং YouTube চ্যানেলে।',
+      contactTitle:'যোগাযোগ',
+      contactText:'খবরের তথ্য, সংশোধনী বা মতামত পাঠাতে ইমেইল করুন অথবা আমাদের পেজ ও চ্যানেলে যুক্ত হোন।',
+      fbBtn:'Facebook পেজ', ytBtn:'YouTube চ্যানেল', mailBtn:'ইমেইল করুন',
+      rights:'সর্বস্বত্ব সংরক্ষিত।', readMore:'বিস্তারিত পড়ুন →', news:'খবর',
+      cats:{crime:'ক্রাইম রিপোর্ট', world:'বিশ্ব সংবাদ'}
+    },
+    en: {
+      title:'World Pulse — True News, First',
+      contactLabel:'Contact:', tagline:'True news, first — 24/7',
+      navHome:'Home', navCrime:'Crime Reports', navLatest:'Latest News', navSubmit:'Send News', navAbout:'About Us', navContact:'Contact',
+      heroTitle:'News from the Whole World,<br><span>All in One Place</span>',
+      heroText:'World Pulse brings you the latest news, breaking updates and verified crime-report documents — open to everyone, in Bangla and English.',
+      searchPh:'Search news or reports… e.g. theft, case, accident', searchBtn:'Search',
+      catAll:'All News', catCrime:'Crime Reports', catWorld:'World News',
+      latestTitle:'Latest News & Reports',
+      emptyNone:'No reports published yet', emptyNoMatch:'Nothing found',
+      emptyText:'Verified news and crime-report documents will be published here soon. Follow our Facebook page and YouTube channel.',
+      crimeTitle:'Crime Reports',
+      crimeText1:'This section publishes verified reports and documents on crime — organised by date and area so anyone can find them easily.',
+      crimeText2:'Every document is verified before publication. Sensitive information such as the identity of a minor victim, private phone numbers, national ID numbers and home addresses is never published. If you spot an error, email us and we will verify and correct it.',
+      submitTitle:'Send News / a Crime Report',
+      submitIntro:'Send news or crime information from any country in the world. If you do not want to type, just send a video, audio, photo or document. Submissions do not go straight to the website — they are verified first and published only after approval.',
+      step1Title:'Send it in', step1Text:'Type it, or skip typing and just upload a video, audio, photo or document. Giving your name is optional.',
+      step2Title:'Verification', step2Text:'We verify the information and remove any sensitive personal details.',
+      step3Title:'Approval & publication', step3Text:'Once approved, the report is published on this website in Bangla and English.',
+      submitWarn:'In an emergency, call your country’s emergency number first. Do not send anyone’s phone number, national ID number, home address, or the identity of a minor victim.',
+      fCategory:'Choose a category', fOther:'Other',
+      fFiles:'Send video / audio / photo / document',
+      fFilesHint:'No typing needed — just send files. Up to 10 files, 50 MB each.',
+      fHeadline:'Headline', fDetails:'Details',
+      fDetailsHint:'(optional — if you do not want to type, send a voice audio instead)',
+      fCountry:'Country / City', fName:'Your name',
+      fContact:'Contact (mobile or email)',
+      fContactHint:'(optional — only for verification, never published)',
+      fEvidence:'Evidence or source link',
+      fOptional:'(optional)', fOptional2:'(optional)', fOptional3:'(optional)', fOptional4:'(if any)',
+      fConsent:'I confirm this information is true to my knowledge, and I consent to publication after verification.',
+      fSend:'Send', fSending:'Sending…',
+      fNeedSomething:'Please send at least one file, or write a headline/details.',
+      fTooMany:'You can send up to 10 files.',
+      fTooBig:'One file is larger than 50 MB. Please send a smaller file.',
+      fDone:'Thank you! Your submission has been received. It will be published after verification and approval.',
+      fError:'Sorry, sending failed. Please check your connection and try again.',
+      aboutTitle:'About Us',
+      aboutText1:'World Pulse is a worldwide news outlet. We work to bring important news from every country around the world, breaking updates and public-interest reports to everyone in simple language.',
+      aboutText2:'Follow our news on this website, our Facebook page and our YouTube channel.',
+      contactTitle:'Contact',
+      contactText:'Send news tips, corrections or feedback by email, or join our page and channel.',
+      fbBtn:'Facebook Page', ytBtn:'YouTube Channel', mailBtn:'Email Us',
+      rights:'All rights reserved.', readMore:'Read more →', news:'News',
+      cats:{crime:'Crime Report', world:'World News'}
+    }
+  };
+  // Page-specific labels
+  I18N.bn.navHome = 'হোম'; I18N.en.navHome = 'Home';
+  I18N.bn.navInfo = 'আমাদেরকে তথ্য দিন'; I18N.en.navInfo = 'Send Us Information';
+  let lang = localStorage.getItem('wp-lang') || 'bn';
+  if (lang !== 'bn' && lang !== 'en') lang = 'bn';
+  const t = () => I18N[lang];
+  function applyLang(){
+    const d = t();
+    document.documentElement.lang = lang;
+    document.title = (lang === 'bn' ? 'আমাদেরকে তথ্য দিন' : 'Send Us Information') + ' — World Pulse';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (d[k]) el.textContent = d[k];
+    });
+    document.getElementById('langBn').classList.toggle('active', lang === 'bn');
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('langBn').addEventListener('click', () => {
+    lang = 'bn'; localStorage.setItem('wp-lang', lang); applyLang();
+  });
+  document.getElementById('langEn').addEventListener('click', () => {
+    lang = 'en'; localStorage.setItem('wp-lang', lang); applyLang();
+  });
+  const wpClient = (window.WP_CONFIG &&
+      WP_CONFIG.supabaseUrl.indexOf('__') !== 0 && window.supabase)
+    ? supabase.createClient(WP_CONFIG.supabaseUrl, WP_CONFIG.supabasePublishableKey)
+    : null;
+  document.getElementById('submitForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = t();
+    const status = document.getElementById('formStatus');
+    const btn = document.getElementById('sendBtn');
+    const show = (msg, ok) => {
+      status.textContent = msg;
+      status.className = 'form-status ' + (ok ? 'ok' : 'err');
+    };
+    if (document.getElementById('fWebsite').value) return; // honeypot
+    const files = Array.from(document.getElementById('fFiles').files || []);
+    const headline = document.getElementById('fHeadline').value.trim();
+    const details = document.getElementById('fDetails').value.trim();
+    if (!files.length && !headline && !details) return show(d.fNeedSomething, false);
+    if (files.length > 10) return show(d.fTooMany, false);
+    if (files.some(f => f.size > 50 * 1024 * 1024)) return show(d.fTooBig, false);
+    if (!wpClient) return show(d.fError, false);
+    btn.disabled = true; btn.textContent = d.fSending;
+    try {
+      const folder = (crypto.randomUUID ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(16).slice(2));
+      const paths = [], names = [];
+      for (const f of files) {
+        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
+        const path = folder + '/' + safe;
+        const {error} = await wpClient.storage.from('submissions')
+          .upload(path, f, {contentType: f.type || undefined});
+        if (error) throw error;
+        paths.push(path); names.push(f.name);
+      }
+      const {error} = await wpClient.from('submissions').insert({
+        category: document.querySelector('input[name=fcat]:checked').value,
+        country_city: document.getElementById('fCountry').value.trim() || null,
+        headline: headline || null,
+        details: details || null,
+        sender_name: document.getElementById('fName').value.trim() || null,
+        contact: document.getElementById('fContact').value.trim() || null,
+        evidence_url: document.getElementById('fEvidence').value.trim() || null,
+        file_paths: paths,
+        file_names: names,
+        status: 'pending'
+      });
+      if (error) throw error;
+      e.target.reset();
+      document.querySelector('input[name=fcat][value=crime]').checked = true;
+      show(d.fDone, true);
+    } catch(err) {
+      show(d.fError, false);
+    } finally {
+      btn.disabled = false; btn.textContent = d.fSend;
+    }
+  });
+
+  applyLang();
+</script>
+</body>
+</html>

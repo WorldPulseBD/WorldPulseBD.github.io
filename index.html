@@ -142,7 +142,7 @@
       <a href="#home" data-i18n="navHome">হোম</a>
       <a href="#crime" data-i18n="navCrime">ক্রাইম রিপোর্ট</a>
       <a href="#latest" data-i18n="navLatest">সর্বশেষ খবর</a>
-      <a href="#submit" data-i18n="navSubmit">খবর পাঠান</a>
+      <a href="submit.html" data-i18n="navInfo">আমাদেরকে তথ্য দিন</a>
       <a href="#about" data-i18n="navAbout">আমাদের সম্পর্কে</a>
       <a href="#contact" data-i18n="navContact">যোগাযোগ</a>
     </div>
@@ -191,51 +191,9 @@
         <div class="step"><b>3</b><h3 data-i18n="step3Title">অনুমোদন ও প্রকাশ</h3><p data-i18n="step3Text">অনুমোদিত হলেই রিপোর্টটি এই ওয়েবসাইটে বাংলা ও ইংরেজিতে প্রকাশ করা হবে।</p></div>
       </div>
       <p data-i18n="submitWarn">জরুরি বিপদে আগে ৯৯৯-এ কল করুন। কারও মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর, বাড়ির ঠিকানা বা অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয় পাঠাবেন না।</p>
-      <form class="submit-form" id="submitForm">
-        <div>
-          <label data-i18n="fCategory">বিভাগ বেছে নিন</label>
-          <div class="cat-row" style="margin-top:8px">
-            <label><input type="radio" name="fcat" value="crime" checked> <span data-i18n="catCrime">ক্রাইম রিপোর্ট</span></label>
-            <label><input type="radio" name="fcat" value="world"> <span data-i18n="catWorld">বিশ্ব সংবাদ</span></label>
-            <label><input type="radio" name="fcat" value="other"> <span data-i18n="fOther">অন্যান্য</span></label>
-          </div>
-        </div>
-        <div class="file-box">
-          <label for="fFiles" data-i18n="fFiles">ভিডিও / অডিও / ছবি / নথি পাঠান</label>
-          <p class="opt" data-i18n="fFilesHint">টাইপ না করে শুধু ফাইল পাঠালেই হবে। সর্বোচ্চ ১০টি ফাইল, প্রতি ফাইল 50 MB পর্যন্ত।</p>
-          <input type="file" id="fFiles" multiple
-            accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
-        </div>
-        <div>
-          <label for="fHeadline"><span data-i18n="fHeadline">শিরোনাম</span> <span class="opt" data-i18n="fOptional">(ঐচ্ছিক)</span></label>
-          <input type="text" id="fHeadline" maxlength="300">
-        </div>
-        <div>
-          <label for="fDetails"><span data-i18n="fDetails">বিস্তারিত</span> <span class="opt" data-i18n="fDetailsHint">(ঐচ্ছিক — লিখতে না চাইলে ভয়েস অডিও পাঠিয়ে দিন)</span></label>
-          <textarea id="fDetails" maxlength="10000"></textarea>
-        </div>
-        <div>
-          <label for="fCountry"><span data-i18n="fCountry">দেশ / শহর</span> <span class="opt" data-i18n="fOptional2">(ঐচ্ছিক)</span></label>
-          <input type="text" id="fCountry" maxlength="200">
-        </div>
-        <div>
-          <label for="fName"><span data-i18n="fName">আপনার নাম</span> <span class="opt" data-i18n="fOptional3">(ঐচ্ছিক)</span></label>
-          <input type="text" id="fName" maxlength="200">
-        </div>
-        <div>
-          <label for="fContact"><span data-i18n="fContact">যোগাযোগ (মোবাইল বা ইমেইল)</span> <span class="opt" data-i18n="fContactHint">(ঐচ্ছিক — শুধু যাচাইয়ের জন্য, প্রকাশ করা হবে না)</span></label>
-          <input type="text" id="fContact" maxlength="200">
-        </div>
-        <div>
-          <label for="fEvidence"><span data-i18n="fEvidence">প্রমাণ বা সূত্রের লিংক</span> <span class="opt" data-i18n="fOptional4">(থাকলে)</span></label>
-          <input type="url" id="fEvidence" maxlength="1000" placeholder="https://">
-        </div>
-        <div class="hp" aria-hidden="true"><label>Website<input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent"><input type="checkbox" id="fConsent" required>
-          <span data-i18n="fConsent">আমি নিশ্চিত করছি, আমার জানামতে এই তথ্য সত্য, এবং যাচাইয়ের পর প্রকাশে আমি সম্মতি দিচ্ছি।</span></label>
-        <div class="form-status" id="formStatus" role="status"></div>
-        <button class="send-btn" type="submit" id="sendBtn" data-i18n="fSend">পাঠিয়ে দিন</button>
-      </form>
+      <div class="links" style="margin-top:16px">
+        <a class="red" href="submit.html" data-i18n="submitPageBtn">আমাদেরকে তথ্য দিন →</a>
+      </div>
     </div>
   </section>
 
@@ -274,7 +232,7 @@
     bn: {
       title:'World Pulse — সত্য খবর, সবার আগে',
       contactLabel:'যোগাযোগ:', tagline:'সত্য খবর, সবার আগে — ২৪/৭',
-      navHome:'হোম', navCrime:'ক্রাইম রিপোর্ট', navLatest:'সর্বশেষ খবর', navSubmit:'খবর পাঠান', navAbout:'আমাদের সম্পর্কে', navContact:'যোগাযোগ',
+      navHome:'হোম', navCrime:'ক্রাইম রিপোর্ট', navLatest:'সর্বশেষ খবর', navSubmit:'খবর পাঠান', navInfo:'আমাদেরকে তথ্য দিন', submitPageBtn:'আমাদেরকে তথ্য দিন →', navAbout:'আমাদের সম্পর্কে', navContact:'যোগাযোগ',
       heroTitle:'পুরো বিশ্বের খবর,<br><span>এক জায়গায়</span>',
       heroText:'World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।',
       searchPh:'খবর বা রিপোর্ট খুঁজুন… যেমন: চুরি, মামলা, দুর্ঘটনা', searchBtn:'খুঁজুন',
@@ -320,7 +278,7 @@
     en: {
       title:'World Pulse — True News, First',
       contactLabel:'Contact:', tagline:'True news, first — 24/7',
-      navHome:'Home', navCrime:'Crime Reports', navLatest:'Latest News', navSubmit:'Send News', navAbout:'About Us', navContact:'Contact',
+      navHome:'Home', navCrime:'Crime Reports', navLatest:'Latest News', navSubmit:'Send News', navInfo:'Send Us Information', submitPageBtn:'Send Us Information →', navAbout:'About Us', navContact:'Contact',
       heroTitle:'News from the Whole World,<br><span>All in One Place</span>',
       heroText:'World Pulse brings you the latest news, breaking updates and verified crime-report documents — open to everyone, in Bangla and English.',
       searchPh:'Search news or reports… e.g. theft, case, accident', searchBtn:'Search',
@@ -476,58 +434,6 @@
     render();
   });
 
-  document.getElementById('submitForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const d = t();
-    const status = document.getElementById('formStatus');
-    const btn = document.getElementById('sendBtn');
-    const show = (msg, ok) => {
-      status.textContent = msg;
-      status.className = 'form-status ' + (ok ? 'ok' : 'err');
-    };
-    if (document.getElementById('fWebsite').value) return; // honeypot
-    const files = Array.from(document.getElementById('fFiles').files || []);
-    const headline = document.getElementById('fHeadline').value.trim();
-    const details = document.getElementById('fDetails').value.trim();
-    if (!files.length && !headline && !details) return show(d.fNeedSomething, false);
-    if (files.length > 10) return show(d.fTooMany, false);
-    if (files.some(f => f.size > 50 * 1024 * 1024)) return show(d.fTooBig, false);
-    if (!wpClient) return show(d.fError, false);
-    btn.disabled = true; btn.textContent = d.fSending;
-    try {
-      const folder = (crypto.randomUUID ? crypto.randomUUID()
-        : Date.now() + '-' + Math.random().toString(16).slice(2));
-      const paths = [], names = [];
-      for (const f of files) {
-        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
-        const path = folder + '/' + safe;
-        const {error} = await wpClient.storage.from('submissions')
-          .upload(path, f, {contentType: f.type || undefined});
-        if (error) throw error;
-        paths.push(path); names.push(f.name);
-      }
-      const {error} = await wpClient.from('submissions').insert({
-        category: document.querySelector('input[name=fcat]:checked').value,
-        country_city: document.getElementById('fCountry').value.trim() || null,
-        headline: headline || null,
-        details: details || null,
-        sender_name: document.getElementById('fName').value.trim() || null,
-        contact: document.getElementById('fContact').value.trim() || null,
-        evidence_url: document.getElementById('fEvidence').value.trim() || null,
-        file_paths: paths,
-        file_names: names,
-        status: 'pending'
-      });
-      if (error) throw error;
-      e.target.reset();
-      document.querySelector('input[name=fcat][value=crime]').checked = true;
-      show(d.fDone, true);
-    } catch(err) {
-      show(d.fError, false);
-    } finally {
-      btn.disabled = false; btn.textContent = d.fSend;
-    }
-  });
 
   applyLang();
 </script>
