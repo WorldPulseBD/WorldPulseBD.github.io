@@ -75,6 +75,37 @@
         <span class="meta" id="countLabel"></span>
       </div>
     </div>
+    
+    <div class="panel">
+      <h2 style="margin-top:0">✍️ নতুন পোস্ট লিখুন</h2>
+      <p class="meta">নিজেরা খবর লিখে সরাসরি ওয়েবসাইটে প্রকাশ করুন। বাংলা লিখলেই হবে, ইংরেজি চাইলে পাশে বসিয়ে দিন।</p>
+      <form id="newPostForm">
+        <label>বিভাগ
+          <select id="npCategory">
+            <option value="world">বিশ্ব সংবাদ</option>
+            <option value="crime">ক্রাইম রিপোর্ট</option>
+            <option value="other">অন্যান্য</option>
+          </select>
+        </label>
+        <label>শিরোনাম (বাংলা) *<input type="text" id="npTitleBn" required maxlength="300"></label>
+        <label>Title (English)<input type="text" id="npTitleEn" maxlength="300"></label>
+        <label>বিবরণ (বাংলা)<textarea id="npSummaryBn" maxlength="10000"></textarea></label>
+        <label>Summary (English)<textarea id="npSummaryEn" maxlength="10000"></textarea></label>
+        <label>এলাকা (বাংলা) — দেশ / শহর<input type="text" id="npAreaBn" maxlength="200"></label>
+        <label>Area (English) — Country / City<input type="text" id="npAreaEn" maxlength="200"></label>
+        <label>ছবি / ভিডিও / অডিও / নথি (থাকলে, সর্বোচ্চ ১০টি, প্রতি ফাইল 50 MB)
+          <input type="file" id="npFiles" multiple
+            accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+        </label>
+        <div class="row">
+          <button class="primary" type="submit" id="npBtn">প্রকাশ করুন</button>
+        </div>
+      </form>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">📰 প্রকাশিত পোস্ট</h2>
+      <div id="publishedList"><p class="meta">লোড হচ্ছে…</p></div>
+    </div>
     <div id="list"></div>
   </section>
 </div>
@@ -101,7 +132,7 @@
     const loggedIn = !!(data && data.session);
     document.getElementById('loginPanel').hidden = loggedIn;
     document.getElementById('adminPanel').hidden = !loggedIn;
-    if (loggedIn) loadList();
+    if (loggedIn) { loadList(); loadPublished(); }
   }
 
   document.getElementById('loginForm').addEventListener('submit', async e => {
@@ -112,12 +143,176 @@
     });
     if (error) return show('লগইন হয়নি। ইমেইল আর পাসওয়ার্ড আবার দেখুন।', false);
     show('লগইন হয়েছে।', true);
-    refreshSession();
+  
+  async function loadPublished(){
+    const box = document.getElementById('publishedList');
+    const {data, error} = await client.from('submissions').select('*')
+      .eq('status','approved').order('created_at',{ascending:false}).limit(50);
+    if (error) { box.innerHTML = '<p class="meta">তালিকা আনা যায়নি।</p>'; return; }
+    if (!data.length) { box.innerHTML = '<p class="meta">এখনো কোনো পোস্ট প্রকাশিত হয়নি।</p>'; return; }
+    box.innerHTML = data.map(r => `
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <div>
+          <span class="tag">${esc(catNames[r.category] || r.category)}</span>
+          <b>${esc(r.published_title_bn || r.published_title_en || '(শিরোনাম নেই)')}</b>
+          <div class="meta">${esc(r.published_date_bn || '')} ${r.published_area_bn ? '• ' + esc(r.published_area_bn) : ''}</div>
+        </div>
+        <button class="bad" type="button" data-del="${r.id}">মুছে ফেলুন</button>
+      </div>`).join('');
+    box.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('এই পোস্টটি ওয়েবসাইট থেকে মুছে ফেলবেন?')) return;
+        btn.disabled = true;
+        const {data: row} = await client.from('submissions')
+          .select('published_file_urls').eq('id', btn.dataset.del).single();
+        const paths = ((row && row.published_file_urls) || [])
+          .map(u => decodeURIComponent(u.split('/published/')[1] || '')).filter(Boolean);
+        if (paths.length) await client.storage.from('published').remove(paths);
+        const {error} = await client.from('submissions').delete().eq('id', btn.dataset.del);
+        if (error) { show('মোছা যায়নি। আবার চেষ্টা করুন।', false); btn.disabled = false; return; }
+        show('পোস্টটি মুছে ফেলা হয়েছে।', true);
+        loadPublished();
+      });
+    });
+  }
+
+  document.getElementById('newPostForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('npBtn');
+    const files = Array.from(document.getElementById('npFiles').files || []);
+    if (files.length > 10) return show('সর্বোচ্চ ১০টি ফাইল দেওয়া যাবে।', false);
+    if (files.some(f => f.size > 50 * 1024 * 1024))
+      return show('একটি ফাইল 50 MB-এর বেশি বড়।', false);
+    btn.disabled = true; btn.textContent = 'প্রকাশ হচ্ছে…';
+    try {
+      const folder = (crypto.randomUUID ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(16).slice(2));
+      const urls = [];
+      for (const f of files) {
+        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
+        const dest = folder + '/' + safe;
+        const {error} = await client.storage.from('published')
+          .upload(dest, f, {contentType: f.type || undefined});
+        if (error) throw error;
+        urls.push(client.storage.from('published').getPublicUrl(dest).data.publicUrl);
+      }
+      const val = id => document.getElementById(id).value.trim() || null;
+      const now = new Date();
+      const {error} = await client.from('submissions').insert({
+        category: document.getElementById('npCategory').value,
+        status: 'approved',
+        reviewed_at: now.toISOString(),
+        published_title_bn: val('npTitleBn'),
+        published_title_en: val('npTitleEn'),
+        published_summary_bn: val('npSummaryBn'),
+        published_summary_en: val('npSummaryEn'),
+        published_area_bn: val('npAreaBn'),
+        published_area_en: val('npAreaEn'),
+        published_date_bn: now.toLocaleDateString('bn-BD',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_date_en: now.toLocaleDateString('en-GB',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_file_urls: urls
+      });
+      if (error) throw error;
+      e.target.reset();
+      show('পোস্ট প্রকাশিত হয়েছে — এখন ওয়েবসাইটে দেখা যাবে।', true);
+      loadPublished();
+    } catch(err) {
+      show('প্রকাশ করা যায়নি। আবার চেষ্টা করুন।', false);
+    } finally {
+      btn.disabled = false; btn.textContent = 'প্রকাশ করুন';
+    }
+  });
+
+  refreshSession();
   });
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     await client.auth.signOut();
-    refreshSession();
+  
+  async function loadPublished(){
+    const box = document.getElementById('publishedList');
+    const {data, error} = await client.from('submissions').select('*')
+      .eq('status','approved').order('created_at',{ascending:false}).limit(50);
+    if (error) { box.innerHTML = '<p class="meta">তালিকা আনা যায়নি।</p>'; return; }
+    if (!data.length) { box.innerHTML = '<p class="meta">এখনো কোনো পোস্ট প্রকাশিত হয়নি।</p>'; return; }
+    box.innerHTML = data.map(r => `
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <div>
+          <span class="tag">${esc(catNames[r.category] || r.category)}</span>
+          <b>${esc(r.published_title_bn || r.published_title_en || '(শিরোনাম নেই)')}</b>
+          <div class="meta">${esc(r.published_date_bn || '')} ${r.published_area_bn ? '• ' + esc(r.published_area_bn) : ''}</div>
+        </div>
+        <button class="bad" type="button" data-del="${r.id}">মুছে ফেলুন</button>
+      </div>`).join('');
+    box.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('এই পোস্টটি ওয়েবসাইট থেকে মুছে ফেলবেন?')) return;
+        btn.disabled = true;
+        const {data: row} = await client.from('submissions')
+          .select('published_file_urls').eq('id', btn.dataset.del).single();
+        const paths = ((row && row.published_file_urls) || [])
+          .map(u => decodeURIComponent(u.split('/published/')[1] || '')).filter(Boolean);
+        if (paths.length) await client.storage.from('published').remove(paths);
+        const {error} = await client.from('submissions').delete().eq('id', btn.dataset.del);
+        if (error) { show('মোছা যায়নি। আবার চেষ্টা করুন।', false); btn.disabled = false; return; }
+        show('পোস্টটি মুছে ফেলা হয়েছে।', true);
+        loadPublished();
+      });
+    });
+  }
+
+  document.getElementById('newPostForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('npBtn');
+    const files = Array.from(document.getElementById('npFiles').files || []);
+    if (files.length > 10) return show('সর্বোচ্চ ১০টি ফাইল দেওয়া যাবে।', false);
+    if (files.some(f => f.size > 50 * 1024 * 1024))
+      return show('একটি ফাইল 50 MB-এর বেশি বড়।', false);
+    btn.disabled = true; btn.textContent = 'প্রকাশ হচ্ছে…';
+    try {
+      const folder = (crypto.randomUUID ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(16).slice(2));
+      const urls = [];
+      for (const f of files) {
+        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
+        const dest = folder + '/' + safe;
+        const {error} = await client.storage.from('published')
+          .upload(dest, f, {contentType: f.type || undefined});
+        if (error) throw error;
+        urls.push(client.storage.from('published').getPublicUrl(dest).data.publicUrl);
+      }
+      const val = id => document.getElementById(id).value.trim() || null;
+      const now = new Date();
+      const {error} = await client.from('submissions').insert({
+        category: document.getElementById('npCategory').value,
+        status: 'approved',
+        reviewed_at: now.toISOString(),
+        published_title_bn: val('npTitleBn'),
+        published_title_en: val('npTitleEn'),
+        published_summary_bn: val('npSummaryBn'),
+        published_summary_en: val('npSummaryEn'),
+        published_area_bn: val('npAreaBn'),
+        published_area_en: val('npAreaEn'),
+        published_date_bn: now.toLocaleDateString('bn-BD',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_date_en: now.toLocaleDateString('en-GB',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_file_urls: urls
+      });
+      if (error) throw error;
+      e.target.reset();
+      show('পোস্ট প্রকাশিত হয়েছে — এখন ওয়েবসাইটে দেখা যাবে।', true);
+      loadPublished();
+    } catch(err) {
+      show('প্রকাশ করা যায়নি। আবার চেষ্টা করুন।', false);
+    } finally {
+      btn.disabled = false; btn.textContent = 'প্রকাশ করুন';
+    }
+  });
+
+  refreshSession();
   });
   document.getElementById('refreshBtn').addEventListener('click', loadList);
   document.getElementById('filterStatus').addEventListener('change', loadList);
@@ -248,6 +443,88 @@
       btn.disabled = false;
     }
   }
+
+
+  async function loadPublished(){
+    const box = document.getElementById('publishedList');
+    const {data, error} = await client.from('submissions').select('*')
+      .eq('status','approved').order('created_at',{ascending:false}).limit(50);
+    if (error) { box.innerHTML = '<p class="meta">তালিকা আনা যায়নি।</p>'; return; }
+    if (!data.length) { box.innerHTML = '<p class="meta">এখনো কোনো পোস্ট প্রকাশিত হয়নি।</p>'; return; }
+    box.innerHTML = data.map(r => `
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <div>
+          <span class="tag">${esc(catNames[r.category] || r.category)}</span>
+          <b>${esc(r.published_title_bn || r.published_title_en || '(শিরোনাম নেই)')}</b>
+          <div class="meta">${esc(r.published_date_bn || '')} ${r.published_area_bn ? '• ' + esc(r.published_area_bn) : ''}</div>
+        </div>
+        <button class="bad" type="button" data-del="${r.id}">মুছে ফেলুন</button>
+      </div>`).join('');
+    box.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('এই পোস্টটি ওয়েবসাইট থেকে মুছে ফেলবেন?')) return;
+        btn.disabled = true;
+        const {data: row} = await client.from('submissions')
+          .select('published_file_urls').eq('id', btn.dataset.del).single();
+        const paths = ((row && row.published_file_urls) || [])
+          .map(u => decodeURIComponent(u.split('/published/')[1] || '')).filter(Boolean);
+        if (paths.length) await client.storage.from('published').remove(paths);
+        const {error} = await client.from('submissions').delete().eq('id', btn.dataset.del);
+        if (error) { show('মোছা যায়নি। আবার চেষ্টা করুন।', false); btn.disabled = false; return; }
+        show('পোস্টটি মুছে ফেলা হয়েছে।', true);
+        loadPublished();
+      });
+    });
+  }
+
+  document.getElementById('newPostForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('npBtn');
+    const files = Array.from(document.getElementById('npFiles').files || []);
+    if (files.length > 10) return show('সর্বোচ্চ ১০টি ফাইল দেওয়া যাবে।', false);
+    if (files.some(f => f.size > 50 * 1024 * 1024))
+      return show('একটি ফাইল 50 MB-এর বেশি বড়।', false);
+    btn.disabled = true; btn.textContent = 'প্রকাশ হচ্ছে…';
+    try {
+      const folder = (crypto.randomUUID ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(16).slice(2));
+      const urls = [];
+      for (const f of files) {
+        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
+        const dest = folder + '/' + safe;
+        const {error} = await client.storage.from('published')
+          .upload(dest, f, {contentType: f.type || undefined});
+        if (error) throw error;
+        urls.push(client.storage.from('published').getPublicUrl(dest).data.publicUrl);
+      }
+      const val = id => document.getElementById(id).value.trim() || null;
+      const now = new Date();
+      const {error} = await client.from('submissions').insert({
+        category: document.getElementById('npCategory').value,
+        status: 'approved',
+        reviewed_at: now.toISOString(),
+        published_title_bn: val('npTitleBn'),
+        published_title_en: val('npTitleEn'),
+        published_summary_bn: val('npSummaryBn'),
+        published_summary_en: val('npSummaryEn'),
+        published_area_bn: val('npAreaBn'),
+        published_area_en: val('npAreaEn'),
+        published_date_bn: now.toLocaleDateString('bn-BD',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_date_en: now.toLocaleDateString('en-GB',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_file_urls: urls
+      });
+      if (error) throw error;
+      e.target.reset();
+      show('পোস্ট প্রকাশিত হয়েছে — এখন ওয়েবসাইটে দেখা যাবে।', true);
+      loadPublished();
+    } catch(err) {
+      show('প্রকাশ করা যায়নি। আবার চেষ্টা করুন।', false);
+    } finally {
+      btn.disabled = false; btn.textContent = 'প্রকাশ করুন';
+    }
+  });
 
   refreshSession();
 </script>
