@@ -77,6 +77,12 @@
     </div>
     
     <div class="panel">
+      <h2 style="margin-top:0">📊 দর্শক পরিসংখ্যান</h2>
+      <p class="meta">মোট দর্শক, প্রতিদিনের দর্শক, কোন দেশ থেকে বেশি আসে — সব এখানে। গণনা শুরু ১৬ ডিসেম্বর ২০২৬ থেকে।</p>
+      <div id="statsBox"><p class="meta">লোড হচ্ছে…</p></div>
+      <div class="row"><button class="ghost" id="statsRefresh" type="button">পরিসংখ্যান রিফ্রেশ</button></div>
+    </div>
+    <div class="panel">
       <h2 style="margin-top:0">✍️ নতুন পোস্ট লিখুন</h2>
       <p class="meta">নিজেরা খবর লিখে সরাসরি ওয়েবসাইটে প্রকাশ করুন। বাংলা লিখলেই হবে, ইংরেজি চাইলে পাশে বসিয়ে দিন।</p>
       <form id="newPostForm">
@@ -132,7 +138,7 @@
     const loggedIn = !!(data && data.session);
     document.getElementById('loginPanel').hidden = loggedIn;
     document.getElementById('adminPanel').hidden = !loggedIn;
-    if (loggedIn) { loadList(); loadPublished(); }
+    if (loggedIn) { loadList(); loadPublished(); loadStats(); }
   }
 
   document.getElementById('loginForm').addEventListener('submit', async e => {
@@ -542,6 +548,42 @@
   });
 
   refreshSession();
+
+  const countryNames = {BD:'বাংলাদেশ',IN:'ভারত',US:'আমেরিকা',GB:'যুক্তরাজ্য',SA:'সৌদি আরব',AE:'আরব আমিরাত',MY:'মালয়েশিয়া',SG:'সিঙ্গাপুর',QA:'কাতার',KW:'কুয়েত',OM:'ওমান',IT:'ইতালি',DE:'জার্মানি',FR:'ফ্রান্স',CA:'কানাডা',AU:'অস্ট্রেলিয়া',JP:'জাপান',KR:'দক্ষিণ কোরিয়া',PK:'পাকিস্তান',MM:'মিয়ানমার',NP:'নেপাল',LK:'শ্রীলঙ্কা',CN:'চীন',RU:'রাশিয়া',UA:'ইউক্রেন'};
+  function dhakaDay(d){ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
+  async function loadStats(){
+    const box=document.getElementById('statsBox');
+    const {data,error}=await client.from('pageviews')
+      .select('created_at,visitor_id,path,title,referrer,device,country')
+      .order('created_at',{ascending:false}).limit(20000);
+    if(error){ box.innerHTML='<p class="meta">পরিসংখ্যান লোড হয়নি: '+esc(error.message)+'</p>'; return; }
+    const rows=data||[];
+    const uniq=a=>new Set(a.map(r=>r.visitor_id)).size;
+    const today=dhakaDay(new Date());
+    const yest=dhakaDay(new Date(Date.now()-864e5));
+    const weekAgo=Date.now()-7*864e5;
+    const tRows=rows.filter(r=>dhakaDay(new Date(r.created_at))===today);
+    const yRows=rows.filter(r=>dhakaDay(new Date(r.created_at))===yest);
+    const wRows=rows.filter(r=>new Date(r.created_at).getTime()>=weekAgo);
+    const top=(key,label)=>{ const m={}; rows.forEach(r=>{const k=label(r[key]); if(k) m[k]=(m[k]||0)+1;});
+      return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)
+        .map(([k,v])=>'<li>'+esc(k)+' — <b>'+v+'</b></li>').join('')||'<li>তথ্য নেই</li>'; };
+    const days={}; rows.forEach(r=>{const d=dhakaDay(new Date(r.created_at));
+      days[d]=days[d]||{v:0,s:new Set()}; days[d].v++; days[d].s.add(r.visitor_id);});
+    const dayList=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14)
+      .map(([d,x])=>'<li>'+esc(d)+' — দর্শক <b>'+x.s.size+'</b>, পেজ দেখা <b>'+x.v+'</b></li>').join('')||'<li>তথ্য নেই</li>';
+    box.innerHTML=
+      '<p>মোট দর্শক: <b>'+uniq(rows)+'</b> জন &nbsp;|&nbsp; মোট পেজ দেখা: <b>'+rows.length+'</b></p>'+
+      '<p>আজ: দর্শক <b>'+uniq(tRows)+'</b> জন, পেজ দেখা <b>'+tRows.length+'</b><br>'+
+      'গতকাল: দর্শক <b>'+uniq(yRows)+'</b> জন, পেজ দেখা <b>'+yRows.length+'</b><br>'+
+      'শেষ ৭ দিন: দর্শক <b>'+uniq(wRows)+'</b> জন, পেজ দেখা <b>'+wRows.length+'</b></p>'+
+      '<h3>প্রতিদিনের দর্শক</h3><ul>'+dayList+'</ul>'+
+      '<h3>কোন দেশ থেকে বেশি</h3><ul>'+top('country',c=>c?(countryNames[c]||c):'অজানা')+'</ul>'+
+      '<h3>সবচেয়ে বেশি দেখা পেজ</h3><ul>'+top('title',t=>t||'')+'</ul>'+
+      '<h3>কোথা থেকে এসেছে</h3><ul>'+top('referrer',r=>r||'সরাসরি / লিংক')+'</ul>'+
+      '<h3>ডিভাইস</h3><ul>'+top('device',d=>({mobile:'মোবাইল',desktop:'কম্পিউটার',tablet:'ট্যাবলেট'}[d]||d||'অজানা'))+'</ul>';
+  }
+  document.getElementById('statsRefresh').addEventListener('click', loadStats);
 </script>
 </body>
 </html>
