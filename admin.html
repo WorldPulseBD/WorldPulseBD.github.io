@@ -36,6 +36,24 @@
   .msg.ok{display:block;background:#e8f7ee;border:1px solid #9fd8b4}
   .msg.err{display:block;background:#fdecec;border:1px solid #f3b3b3}
   [hidden]{display:none!important}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .stat-card{border-radius:16px;padding:18px 14px;color:#fff;text-align:center;
+    background:linear-gradient(135deg,#d8232a,#8f1016);box-shadow:0 8px 20px rgba(216,35,42,.25)}
+  .stat-card:nth-child(2){background:linear-gradient(135deg,#17181c,#3a3f4a);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .stat-card:nth-child(3){background:linear-gradient(135deg,#f59e0b,#b45309);box-shadow:0 8px 20px rgba(245,158,11,.3)}
+  .stat-card:nth-child(4){background:linear-gradient(135deg,#137333,#0b4d22);box-shadow:0 8px 20px rgba(19,115,51,.3)}
+  .stat-card .num{font-size:38px;font-weight:900;line-height:1.1}
+  .stat-card .lbl{font-size:14px;opacity:.92;font-weight:700}
+  .stat-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+  .stat-box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fbfbfc}
+  .stat-box h3{margin:0 0 10px;font-size:16px}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:8px 0;font-size:14px}
+  .bar-track{grid-column:1/-1;height:10px;background:#eceef1;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#d8232a,#ff6b5e)}
+  .bar-fill.dark{background:linear-gradient(90deg,#17181c,#5b6068)}
+  .bar-fill.gold{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .bar-fill.green{background:linear-gradient(90deg,#137333,#34c759)}
+
 </style>
 </head>
 <body>
@@ -572,16 +590,30 @@
       days[d]=days[d]||{v:0,s:new Set()}; days[d].v++; days[d].s.add(r.visitor_id);});
     const dayList=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14)
       .map(([d,x])=>'<li>'+esc(d)+' — দর্শক <b>'+x.s.size+'</b>, পেজ দেখা <b>'+x.v+'</b></li>').join('')||'<li>তথ্য নেই</li>';
+    const bars=(entries,cls)=>{ const max=Math.max(1,...entries.map(e=>e[1]));
+      return entries.length?entries.map(([k,v])=>
+        '<div class="bar-row"><span>'+esc(k)+'</span><b>'+v+'</b>'+
+        '<div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+Math.round(v/max*100)+'%"></div></div></div>'
+      ).join(''):'<p class="meta">তথ্য নেই</p>'; };
+    const topEntries=(key,label)=>{ const m={}; rows.forEach(r=>{const k=label(r[key]); if(k) m[k]=(m[k]||0)+1;});
+      return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8); };
+    const dayEntries=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14)
+      .map(([d,x])=>[d+' · দর্শক '+x.s.size, x.v]);
     box.innerHTML=
-      '<p>মোট দর্শক: <b>'+uniq(rows)+'</b> জন &nbsp;|&nbsp; মোট পেজ দেখা: <b>'+rows.length+'</b></p>'+
-      '<p>আজ: দর্শক <b>'+uniq(tRows)+'</b> জন, পেজ দেখা <b>'+tRows.length+'</b><br>'+
-      'গতকাল: দর্শক <b>'+uniq(yRows)+'</b> জন, পেজ দেখা <b>'+yRows.length+'</b><br>'+
-      'শেষ ৭ দিন: দর্শক <b>'+uniq(wRows)+'</b> জন, পেজ দেখা <b>'+wRows.length+'</b></p>'+
-      '<h3>প্রতিদিনের দর্শক</h3><ul>'+dayList+'</ul>'+
-      '<h3>কোন দেশ থেকে বেশি</h3><ul>'+top('country',c=>c?(countryNames[c]||c):'অজানা')+'</ul>'+
-      '<h3>সবচেয়ে বেশি দেখা পেজ</h3><ul>'+top('title',t=>t||'')+'</ul>'+
-      '<h3>কোথা থেকে এসেছে</h3><ul>'+top('referrer',r=>r||'সরাসরি / লিংক')+'</ul>'+
-      '<h3>ডিভাইস</h3><ul>'+top('device',d=>({mobile:'মোবাইল',desktop:'কম্পিউটার',tablet:'ট্যাবলেট'}[d]||d||'অজানা'))+'</ul>';
+      '<div class="stat-grid">'+
+      '<div class="stat-card"><div class="num">'+uniq(rows)+'</div><div class="lbl">👥 মোট দর্শক</div></div>'+
+      '<div class="stat-card"><div class="num">'+rows.length+'</div><div class="lbl">👁️ মোট পেজ দেখা</div></div>'+
+      '<div class="stat-card"><div class="num">'+uniq(tRows)+'</div><div class="lbl">📅 আজকের দর্শক</div></div>'+
+      '<div class="stat-card"><div class="num">'+uniq(wRows)+'</div><div class="lbl">🗓️ শেষ ৭ দিনের দর্শক</div></div>'+
+      '</div>'+
+      '<p class="meta">আজ পেজ দেখা <b>'+tRows.length+'</b> বার · গতকাল দর্শক <b>'+uniq(yRows)+'</b> জন, পেজ দেখা <b>'+yRows.length+'</b> বার · শেষ ৭ দিনে পেজ দেখা <b>'+wRows.length+'</b> বার</p>'+
+      '<div class="stat-cols">'+
+      '<div class="stat-box"><h3>📈 প্রতিদিনের দর্শক</h3>'+bars(dayEntries,'')+'</div>'+
+      '<div class="stat-box"><h3>🌍 কোন দেশ থেকে বেশি</h3>'+bars(topEntries('country',c=>c?(countryNames[c]||c):'অজানা'),'dark')+'</div>'+
+      '<div class="stat-box"><h3>📰 সবচেয়ে বেশি দেখা পেজ</h3>'+bars(topEntries('title',t=>t||''),'gold')+'</div>'+
+      '<div class="stat-box"><h3>🔗 কোথা থেকে এসেছে</h3>'+bars(topEntries('referrer',r=>r||'সরাসরি / লিংক'),'green')+'</div>'+
+      '<div class="stat-box"><h3>📱 ডিভাইস</h3>'+bars(topEntries('device',d=>({mobile:'মোবাইল',desktop:'কম্পিউটার',tablet:'ট্যাবলেট'}[d]||d||'অজানা')),'')+'</div>'+
+      '</div>';
   }
   document.getElementById('statsRefresh').addEventListener('click', loadStats);
 </script>
