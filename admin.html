@@ -36,6 +36,31 @@
   .msg.ok{display:block;background:#e8f7ee;border:1px solid #9fd8b4}
   .msg.err{display:block;background:#fdecec;border:1px solid #f3b3b3}
   [hidden]{display:none!important}
+  .wrap{max-width:1220px}
+  #adminPanel{display:grid;grid-template-columns:232px 1fr;gap:18px;align-items:start}
+  .sidebar{background:linear-gradient(180deg,#17181c,#23252d);color:#fff;border-radius:18px;
+    padding:18px 14px;position:sticky;top:16px;display:flex;flex-direction:column;gap:8px;min-height:520px;
+    box-shadow:0 14px 34px rgba(0,0,0,.22)}
+  .sidebar .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:8px}
+  .sidebar .brand img{width:42px;height:42px;border-radius:50%}
+  .sidebar .brand b{font-size:16px;line-height:1.2}
+  .sidebar .brand span{display:block;font-size:12px;opacity:.75;font-weight:600}
+  .nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#e8e9ec;
+    border-radius:12px;padding:12px 14px;font-weight:700}
+  .nav-btn:hover{background:rgba(255,255,255,.09)}
+  .nav-btn.active{background:linear-gradient(135deg,#d8232a,#a31219);color:#fff;box-shadow:0 8px 18px rgba(216,35,42,.35)}
+  .side-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+  .admin-section{display:none}
+  .admin-section.active{display:block;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){
+    #adminPanel{grid-template-columns:1fr}
+    .sidebar{position:static;min-height:0;flex-direction:row;flex-wrap:wrap}
+    .sidebar .brand{width:100%}
+    .nav-btn{width:auto;flex:1;justify-content:center}
+    .side-bottom{margin:0;border:0;padding:0;flex-direction:row;width:100%}
+  }
+
   .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
   .stat-card{border-radius:16px;padding:18px 14px;color:#fff;text-align:center;
     background:linear-gradient(135deg,#d8232a,#8f1016);box-shadow:0 8px 20px rgba(216,35,42,.25)}
@@ -78,7 +103,20 @@
   </section>
 
   <section id="adminPanel" hidden>
-    <div class="panel">
+    <aside class="sidebar">
+      <div class="brand"><img src="logo.png" alt=""><div><b>World Pulse</b><span>অ্যাডমিন প্যানেল</span></div></div>
+      <button class="nav-btn active" type="button" data-sec="secStats">📊 ইনসাইট / দর্শক</button>
+      <button class="nav-btn" type="button" data-sec="secNew">✍️ নতুন পোস্ট</button>
+      <button class="nav-btn" type="button" data-sec="secPublished">📰 প্রকাশিত পোস্ট</button>
+      <button class="nav-btn" type="button" data-sec="secSubmissions">📥 জমা পড়া খবর</button>
+      <div class="side-bottom">
+        <button class="nav-btn" type="button" id="refreshBtn">🔄 রিফ্রেশ</button>
+        <button class="nav-btn" type="button" id="logoutBtn">🚪 লগআউট</button>
+      </div>
+    </aside>
+    <div class="admin-main">
+    <div class="panel admin-section" id="secSubmissions">
+      <h2 style="margin-top:0">📥 জমা পড়া খবর</h2>
       <div class="row" style="margin-top:0">
         <label style="margin:0">দেখুন
           <select id="filterStatus" style="width:auto">
@@ -88,19 +126,18 @@
             <option value="all">সব</option>
           </select>
         </label>
-        <button class="ghost" id="refreshBtn" type="button">রিফ্রেশ</button>
-        <button class="ghost" id="logoutBtn" type="button">লগআউট</button>
         <span class="meta" id="countLabel"></span>
       </div>
+      <div id="list"></div>
     </div>
     
-    <div class="panel">
-      <h2 style="margin-top:0">📊 দর্শক পরিসংখ্যান</h2>
+    <div class="panel admin-section active" id="secStats">
+      <h2 style="margin-top:0">📊 ইনসাইট — দর্শক পরিসংখ্যান</h2>
       <p class="meta">মোট দর্শক, প্রতিদিনের দর্শক, কোন দেশ থেকে বেশি আসে — সব এখানে। গণনা শুরু ১৬ ডিসেম্বর ২০২৬ থেকে।</p>
       <div id="statsBox"><p class="meta">লোড হচ্ছে…</p></div>
       <div class="row"><button class="ghost" id="statsRefresh" type="button">পরিসংখ্যান রিফ্রেশ</button></div>
     </div>
-    <div class="panel">
+    <div class="panel admin-section" id="secNew">
       <h2 style="margin-top:0">✍️ নতুন পোস্ট লিখুন</h2>
       <p class="meta">নিজেরা খবর লিখে সরাসরি ওয়েবসাইটে প্রকাশ করুন। বাংলা লিখলেই হবে, ইংরেজি চাইলে পাশে বসিয়ে দিন।</p>
       <form id="newPostForm">
@@ -126,11 +163,11 @@
         </div>
       </form>
     </div>
-    <div class="panel">
+    <div class="panel admin-section" id="secPublished">
       <h2 style="margin-top:0">📰 প্রকাশিত পোস্ট</h2>
       <div id="publishedList"><p class="meta">লোড হচ্ছে…</p></div>
     </div>
-    <div id="list"></div>
+    </div>
   </section>
 </div>
 
@@ -348,7 +385,7 @@
 
   refreshSession();
   });
-  document.getElementById('refreshBtn').addEventListener('click', loadList);
+  document.getElementById('refreshBtn').addEventListener('click', ()=>{ loadList(); loadPublished(); loadStats(); });
   document.getElementById('filterStatus').addEventListener('change', loadList);
 
   async function loadList(){
@@ -616,6 +653,16 @@
       '</div>';
   }
   document.getElementById('statsRefresh').addEventListener('click', loadStats);
+
+  document.getElementById('secSubmissions').appendChild(document.getElementById('list') || document.createElement('div'));
+  document.querySelectorAll('.nav-btn[data-sec]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-btn[data-sec]').forEach(b=>b.classList.toggle('active',b===btn));
+      document.querySelectorAll('.admin-section').forEach(sec=>sec.classList.toggle('active',sec.id===btn.dataset.sec));
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
 </script>
 </body>
 </html>
