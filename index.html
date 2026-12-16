@@ -129,6 +129,19 @@
   .ticker .move{display:inline-block;padding-left:100%;animation:tick 30s linear infinite}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
   footer a{color:#fff;font-weight:600;margin:0 8px}
+
+  /* Modern shiny photocard design */
+  .card{border-radius:20px;border:none;box-shadow:0 10px 30px rgba(10,31,68,.14);transition:transform .35s ease,box-shadow .35s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,31,68,.24)}
+  .card a.cover{position:relative;overflow:hidden;display:block}
+  .card a.cover img{height:210px;transition:transform .6s ease,filter .6s ease}
+  .card:hover a.cover img{transform:scale(1.08);filter:saturate(1.15) contrast(1.05)}
+  .card a.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+  .card:hover a.cover::after{transform:translateX(120%)}
+  .card a.cover::before{content:'';position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(5,10,25,.55));z-index:1;pointer-events:none}
+  .card .tag{background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;border:none;box-shadow:0 4px 14px rgba(220,38,38,.4)}
+  .card h3{font-size:1.18rem;font-weight:800}
+  .card .more{display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
