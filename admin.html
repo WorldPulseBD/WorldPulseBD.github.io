@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>World Pulse — অনুমোদন প্যানেল</title>
+<style>
+  :root{--red:#d8232a;--ink:#17181c;--muted:#5b6068;--line:#e5e7eb;--bg:#f6f7f9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin:10px 0 20px}
+  header img{width:48px;height:48px;border-radius:50%}
+  h1{font-size:22px;margin:0}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  label{font-weight:700;font-size:14px;display:block;margin-top:12px}
+  input[type=email],input[type=password],input[type=text],textarea,select{
+    width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:4px}
+  textarea{min-height:80px}
+  button{border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer}
+  .primary{background:var(--red);color:#fff}
+  .ghost{background:#fff;border:1px solid var(--line)}
+  .ok{background:#137333;color:#fff}
+  .bad{background:#fff;border:1px solid #f3b3b3;color:#b3261e}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .meta{color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:#fdecec;color:var(--red);font-weight:800;
+    font-size:12px;border-radius:999px;padding:3px 10px}
+  .status-pending{background:#fff4d6;color:#7a5b00}
+  .status-approved{background:#e8f7ee;color:#137333}
+  .status-rejected{background:#f1f1f1;color:#666}
+  .files a{display:block;margin:4px 0}
+  .msg{border-radius:10px;padding:12px 14px;margin:12px 0;display:none}
+  .msg.ok{display:block;background:#e8f7ee;border:1px solid #9fd8b4}
+  .msg.err{display:block;background:#fdecec;border:1px solid #f3b3b3}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="">
+    <div>
+      <h1>World Pulse — অনুমোদন প্যানেল</h1>
+      <div class="meta">জমা পড়া খবর যাচাই করে অনুমোদন দিন। অনুমোদনের আগে কিছুই ওয়েবসাইটে যাবে না।</div>
+    </div>
+  </header>
+
+  <div class="msg" id="msg" role="status"></div>
+
+  <section class="panel" id="loginPanel">
+    <h2>লগইন</h2>
+    <form id="loginForm">
+      <label>ইমেইল<input type="email" id="loginEmail" required autocomplete="username"></label>
+      <label>পাসওয়ার্ড<input type="password" id="loginPassword" required autocomplete="current-password"></label>
+      <div class="row"><button class="primary" type="submit">লগইন করুন</button></div>
+    </form>
+  </section>
+
+  <section id="adminPanel" hidden>
+    <div class="panel">
+      <div class="row" style="margin-top:0">
+        <label style="margin:0">দেখুন
+          <select id="filterStatus" style="width:auto">
+            <option value="pending">অপেক্ষমাণ</option>
+            <option value="approved">অনুমোদিত</option>
+            <option value="rejected">বাতিল</option>
+            <option value="all">সব</option>
+          </select>
+        </label>
+        <button class="ghost" id="refreshBtn" type="button">রিফ্রেশ</button>
+        <button class="ghost" id="logoutBtn" type="button">লগআউট</button>
+        <span class="meta" id="countLabel"></span>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+  const client = supabase.createClient(
+    WP_CONFIG.supabaseUrl, WP_CONFIG.supabasePublishableKey);
+  const esc = v => String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const msg = document.getElementById('msg');
+  const show = (text, ok) => {
+    msg.textContent = text;
+    msg.className = 'msg ' + (ok ? 'ok' : 'err');
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  const catNames = {crime:'ক্রাইম রিপোর্ট', world:'বিশ্ব সংবাদ', other:'অন্যান্য'};
+  const statusNames = {pending:'অপেক্ষমাণ', approved:'অনুমোদিত', rejected:'বাতিল'};
+
+  async function refreshSession(){
+    const {data} = await client.auth.getSession();
+    const loggedIn = !!(data && data.session);
+    document.getElementById('loginPanel').hidden = loggedIn;
+    document.getElementById('adminPanel').hidden = !loggedIn;
+    if (loggedIn) loadList();
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const {error} = await client.auth.signInWithPassword({
+      email: document.getElementById('loginEmail').value.trim(),
+      password: document.getElementById('loginPassword').value
+    });
+    if (error) return show('লগইন হয়নি। ইমেইল আর পাসওয়ার্ড আবার দেখুন।', false);
+    show('লগইন হয়েছে।', true);
+    refreshSession();
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await client.auth.signOut();
+    refreshSession();
+  });
+  document.getElementById('refreshBtn').addEventListener('click', loadList);
+  document.getElementById('filterStatus').addEventListener('change', loadList);
+
+  async function loadList(){
+    const filter = document.getElementById('filterStatus').value;
+    let q = client.from('submissions').select('*')
+      .order('created_at', {ascending:false}).limit(100);
+    if (filter !== 'all') q = q.eq('status', filter);
+    const {data, error} = await q;
+    const list = document.getElementById('list');
+    if (error) { show('তালিকা আনা যায়নি।', false); return; }
+    document.getElementById('countLabel').textContent = data.length + 'টি জমা';
+    if (!data.length) {
+      list.innerHTML = '<div class="panel">এখানে এখনো কিছু নেই।</div>';
+      return;
+    }
+    list.innerHTML = data.map(r => `
+      <article class="panel" data-id="${r.id}">
+        <span class="tag">${esc(catNames[r.category] || r.category)}</span>
+        <span class="tag status-${esc(r.status)}">${esc(statusNames[r.status] || r.status)}</span>
+        <div class="meta">${esc(new Date(r.created_at).toLocaleString())}
+          ${r.country_city ? ' • ' + esc(r.country_city) : ''}</div>
+        ${r.headline ? `<h3>${esc(r.headline)}</h3>` : ''}
+        ${r.details ? `<p>${esc(r.details)}</p>` : ''}
+        ${r.evidence_url && /^https?:\/\//i.test(r.evidence_url)
+          ? `<p>সূত্র: <a href="${esc(r.evidence_url)}" target="_blank" rel="noopener">${esc(r.evidence_url)}</a></p>` : ''}
+        <p class="meta">পাঠিয়েছেন: ${esc(r.sender_name || 'নাম দেননি')}
+          ${r.contact ? ' • যোগাযোগ: ' + esc(r.contact) : ''}</p>
+        <div class="files" data-files></div>
+        ${r.status === 'pending' ? `
+        <label>প্রকাশের শিরোনাম (বাংলা)
+          <input type="text" data-f="published_title_bn" value="${esc(r.headline || '')}"></label>
+        <label>Published title (English)
+          <input type="text" data-f="published_title_en" value=""></label>
+        <label>প্রকাশের বিবরণ (বাংলা)
+          <textarea data-f="published_summary_bn">${esc(r.details || '')}</textarea></label>
+        <label>Published summary (English)
+          <textarea data-f="published_summary_en"></textarea></label>
+        <label>এলাকা (বাংলা)
+          <input type="text" data-f="published_area_bn" value="${esc(r.country_city || '')}"></label>
+        <label>Area (English)
+          <input type="text" data-f="published_area_en" value=""></label>
+        <div class="row">
+          <button class="ok" type="button" data-action="approve">যাচাই শেষ — অনুমোদন ও প্রকাশ</button>
+          <button class="bad" type="button" data-action="reject">বাতিল করুন</button>
+        </div>` : ''}
+      </article>`).join('');
+
+    // Private file links (signed, short-lived) for review.
+    for (const r of data) {
+      const box = list.querySelector(`[data-id="${r.id}"] [data-files]`);
+      if (!box || !r.file_paths || !r.file_paths.length) continue;
+      for (let i = 0; i < r.file_paths.length; i++) {
+        const {data: signed} = await client.storage.from('submissions')
+          .createSignedUrl(r.file_paths[i], 3600);
+        if (signed && signed.signedUrl) {
+          const a = document.createElement('a');
+          a.href = signed.signedUrl;
+          a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = '📎 ' + ((r.file_names || [])[i] || r.file_paths[i]);
+          box.appendChild(a);
+        }
+      }
+    }
+
+    list.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => handleAction(btn));
+    });
+  }
+
+  async function handleAction(btn){
+    const card = btn.closest('[data-id]');
+    const id = card.dataset.id;
+    btn.disabled = true;
+    try {
+      if (btn.dataset.action === 'reject') {
+        const {error} = await client.from('submissions')
+          .update({status:'rejected', reviewed_at:new Date().toISOString()})
+          .eq('id', id);
+        if (error) throw error;
+        show('জমাটি বাতিল করা হয়েছে। ওয়েবসাইটে যাবে না।', true);
+        return loadList();
+      }
+      // Approve: copy files to the public bucket, then publish the row.
+      const {data: row, error: readError} = await client.from('submissions')
+        .select('*').eq('id', id).single();
+      if (readError) throw readError;
+      const urls = [];
+      for (let i = 0; i < (row.file_paths || []).length; i++) {
+        const path = row.file_paths[i];
+        const {data: blob, error: dlError} = await client.storage
+          .from('submissions').download(path);
+        if (dlError) throw dlError;
+        const name = path.split('/').pop();
+        const dest = id + '/' + name;
+        const {error: upError} = await client.storage.from('published')
+          .upload(dest, blob, {contentType: blob.type || undefined, upsert:true});
+        if (upError) throw upError;
+        urls.push(client.storage.from('published').getPublicUrl(dest).data.publicUrl);
+      }
+      const val = f => card.querySelector(`[data-f="${f}"]`).value.trim() || null;
+      const now = new Date();
+      const {error} = await client.from('submissions').update({
+        status: 'approved',
+        reviewed_at: now.toISOString(),
+        published_title_bn: val('published_title_bn'),
+        published_title_en: val('published_title_en'),
+        published_summary_bn: val('published_summary_bn'),
+        published_summary_en: val('published_summary_en'),
+        published_area_bn: val('published_area_bn'),
+        published_area_en: val('published_area_en'),
+        published_date_bn: now.toLocaleDateString('bn-BD',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_date_en: now.toLocaleDateString('en-GB',
+          {day:'numeric', month:'long', year:'numeric'}),
+        published_file_urls: urls
+      }).eq('id', id);
+      if (error) throw error;
+      // Free private storage space; the published copy remains.
+      if ((row.file_paths || []).length) {
+        await client.storage.from('submissions').remove(row.file_paths);
+      }
+      show('অনুমোদন হয়েছে — রিপোর্টটি এখন ওয়েবসাইটে প্রকাশিত।', true);
+      loadList();
+    } catch(e) {
+      show('কাজটি হয়নি। আবার চেষ্টা করুন।', false);
+      btn.disabled = false;
+    }
+  }
+
+  refreshSession();
+</script>
+</body>
+</html>

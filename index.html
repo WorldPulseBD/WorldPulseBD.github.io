@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>World Pulse — সত্য খবর, সবার আগে</title>
-<meta name="description" content="World Pulse — বাংলাদেশ ও বিশ্বের সর্বশেষ খবর, ব্রেকিং আপডেট আর ক্রাইম রিপোর্ট, ২৪/৭।">
+<meta name="description" content="World Pulse — পুরো বিশ্বের সর্বশেষ খবর, ব্রেকিং আপডেট আর ক্রাইম রিপোর্ট, ২৪/৭। News from the whole world, breaking updates and crime reports, 24/7.">
 <meta property="og:title" content="World Pulse">
-<meta property="og:description" content="বাংলাদেশ ও বিশ্বের সর্বশেষ খবর, ব্রেকিং আপডেট আর ক্রাইম রিপোর্ট, ২৪/৭।">
+<meta property="og:description" content="পুরো বিশ্বের সর্বশেষ খবর, ব্রেকিং আপডেট আর ক্রাইম রিপোর্ট, ২৪/৭।">
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
@@ -21,8 +21,11 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 
   .topbar{background:var(--navy);color:#cfe0ff;font-size:.86rem;padding:7px 0}
-  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   .topbar a{color:#fff;font-weight:600}
+  .langtoggle{display:flex;border:1px solid #35508a;border-radius:999px;overflow:hidden}
+  .langtoggle button{background:transparent;border:0;color:#cfe0ff;font-weight:700;padding:4px 14px;cursor:pointer;font-family:inherit;font-size:.86rem}
+  .langtoggle button.active{background:var(--red);color:#fff}
 
   header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%,#173a7d 100%);color:#fff}
   .brand{display:flex;align-items:center;gap:16px;padding:26px 0 20px}
@@ -41,7 +44,7 @@
   .hero p{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:1.05rem}
 
   .searchbox{max-width:640px;margin:26px auto 6px;display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;overflow:hidden}
-  .searchbox input{flex:1;border:0;outline:0;padding:14px 20px;font-size:1rem;font-family:inherit}
+  .searchbox input{flex:1;border:0;outline:0;padding:14px 20px;font-size:1rem;font-family:inherit;min-width:0}
   .searchbox button{border:0;background:var(--red);color:#fff;font-weight:700;padding:0 26px;font-size:1rem;font-family:inherit;cursor:pointer}
   .searchbox button:hover{background:var(--red2)}
 
@@ -51,7 +54,7 @@
 
   section{padding:34px 0 6px}
   .sec-title{display:flex;align-items:center;gap:12px;font-size:1.45rem;margin-bottom:18px}
-  .sec-title::before{content:"";width:6px;height:28px;background:var(--red);border-radius:3px}
+  .sec-title::before{content:"";width:6px;height:28px;background:var(--red);border-radius:3px;flex:none}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(10,31,68,.05);display:flex;flex-direction:column}
   .card img{width:100%;height:180px;object-fit:cover;background:var(--navy)}
@@ -67,6 +70,11 @@
   .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
   .panel p{color:var(--muted);margin-bottom:12px}
   .panel p:last-child{margin-bottom:0}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;margin-bottom:10px}
+  .step h3{font-size:1.02rem;margin-bottom:4px}
+  .step p{font-size:.92rem;margin:0}
   .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
   .links a{background:var(--navy);color:#fff;font-weight:700;padding:11px 22px;border-radius:999px}
   .links a:hover{background:var(--navy2)}
@@ -81,6 +89,29 @@
     .hero h2{font-size:1.55rem}
     nav a{padding:10px 12px;font-size:.92rem}
   }
+
+  .submit-form{margin-top:18px;display:grid;gap:14px}
+  .submit-form label{font-weight:700;font-size:15px}
+  .submit-form .opt{font-weight:400;color:var(--muted);font-size:13px}
+  .submit-form input[type=text],.submit-form input[type=url],.submit-form textarea{
+    width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;
+    font:inherit;background:#fff;color:var(--ink)}
+  .submit-form textarea{min-height:90px;resize:vertical}
+  .cat-row{display:flex;flex-wrap:wrap;gap:8px}
+  .cat-row label{border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+    cursor:pointer;font-weight:600;background:#fff}
+  .cat-row input{accent-color:var(--red)}
+  .file-box{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#fff}
+  .file-box input{max-width:100%}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
+  .consent input{margin-top:4px;accent-color:var(--red);width:18px;height:18px}
+  .send-btn{background:var(--red);color:#fff;border:0;border-radius:999px;
+    padding:14px 28px;font:inherit;font-weight:800;cursor:pointer;font-size:16px}
+  .send-btn:disabled{opacity:.55;cursor:wait}
+  .form-status{border-radius:10px;padding:12px 14px;display:none}
+  .form-status.ok{display:block;background:#e8f7ee;border:1px solid #9fd8b4}
+  .form-status.err{display:block;background:#fdecec;border:1px solid #f3b3b3}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
 </style>
 </head>
 <body>
@@ -88,78 +119,142 @@
 <div class="topbar">
   <div class="wrap">
     <span id="today"></span>
-    <span>যোগাযোগ: <a href="mailto:worldpulsebd@gmail.com">worldpulsebd@gmail.com</a></span>
+    <span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <span><span data-i18n="contactLabel">যোগাযোগ:</span> <a href="mailto:worldpulsebd@gmail.com">worldpulsebd@gmail.com</a></span>
+      <span class="langtoggle" role="group" aria-label="Language">
+        <button id="langBn" class="active">বাংলা</button>
+        <button id="langEn">English</button>
+      </span>
+    </span>
   </div>
 </div>
 
 <header>
   <div class="wrap brand">
-    <img src="logo.png" alt="World Pulse লোগো">
+    <img src="logo.png" alt="World Pulse">
     <div>
       <h1>WORLD <span>PULSE</span></h1>
-      <p>সত্য খবর, সবার আগে — ২৪/৭</p>
+      <p data-i18n="tagline">সত্য খবর, সবার আগে — ২৪/৭</p>
     </div>
   </div>
   <nav>
     <div class="wrap">
-      <a href="#home">হোম</a>
-      <a href="#crime">ক্রাইম রিপোর্ট</a>
-      <a href="#latest">সর্বশেষ খবর</a>
-      <a href="#about">আমাদের সম্পর্কে</a>
-      <a href="#contact">যোগাযোগ</a>
+      <a href="#home" data-i18n="navHome">হোম</a>
+      <a href="#crime" data-i18n="navCrime">ক্রাইম রিপোর্ট</a>
+      <a href="#latest" data-i18n="navLatest">সর্বশেষ খবর</a>
+      <a href="#submit" data-i18n="navSubmit">খবর পাঠান</a>
+      <a href="#about" data-i18n="navAbout">আমাদের সম্পর্কে</a>
+      <a href="#contact" data-i18n="navContact">যোগাযোগ</a>
     </div>
   </nav>
 </header>
 
 <main class="wrap" id="home">
   <div class="hero">
-    <h2>বাংলাদেশ ও বিশ্বের খবর,<br><span>এক জায়গায়</span></h2>
-    <p>World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।</p>
+    <h2 id="heroTitle">পুরো বিশ্বের খবর,<br><span>এক জায়গায়</span></h2>
+    <p data-i18n="heroText">World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।</p>
     <form class="searchbox" id="searchForm">
-      <input type="search" id="searchInput" placeholder="খবর বা রিপোর্ট খুঁজুন… যেমন: ঢাকা, চুরি, মামলা" aria-label="খবর খুঁজুন">
-      <button type="submit">খুঁজুন</button>
+      <input type="search" id="searchInput" data-i18n-ph="searchPh" placeholder="খবর বা রিপোর্ট খুঁজুন… যেমন: চুরি, মামলা, দুর্ঘটনা" aria-label="Search">
+      <button type="submit" data-i18n="searchBtn">খুঁজুন</button>
     </form>
     <div class="filters" id="filters">
-      <button data-cat="all" class="active">সব খবর</button>
-      <button data-cat="crime">ক্রাইম রিপোর্ট</button>
-      <button data-cat="bangladesh">বাংলাদেশ</button>
-      <button data-cat="international">আন্তর্জাতিক</button>
+      <button data-cat="all" class="active" data-i18n="catAll">সব খবর</button>
+      <button data-cat="crime" data-i18n="catCrime">ক্রাইম রিপোর্ট</button>
+      <button data-cat="world" data-i18n="catWorld">বিশ্ব সংবাদ</button>
     </div>
   </div>
 
   <section id="latest">
-    <h2 class="sec-title">সর্বশেষ খবর ও রিপোর্ট</h2>
+    <h2 class="sec-title" data-i18n="latestTitle">সর্বশেষ খবর ও রিপোর্ট</h2>
     <div class="grid" id="cards"></div>
     <div class="empty" id="emptyState" hidden>
-      <strong>এখনো কোনো রিপোর্ট প্রকাশিত হয়নি</strong>
-      শীঘ্রই এখানে যাচাই করা খবর ও ক্রাইম রিপোর্টের নথি প্রকাশ করা হবে। আমাদের Facebook পেজ ও YouTube চ্যানেলে চোখ রাখুন।
+      <strong id="emptyTitle">এখনো কোনো রিপোর্ট প্রকাশিত হয়নি</strong>
+      <span data-i18n="emptyText">শীঘ্রই এখানে যাচাই করা খবর ও ক্রাইম রিপোর্টের নথি প্রকাশ করা হবে। আমাদের Facebook পেজ ও YouTube চ্যানেলে চোখ রাখুন।</span>
     </div>
   </section>
 
   <section id="crime">
-    <h2 class="sec-title">ক্রাইম রিপোর্ট</h2>
+    <h2 class="sec-title" data-i18n="crimeTitle">ক্রাইম রিপোর্ট</h2>
     <div class="panel">
-      <p>এই বিভাগে অপরাধ-সংক্রান্ত ঘটনার যাচাই করা রিপোর্ট ও নথি প্রকাশ করা হবে — তারিখ ও এলাকা অনুযায়ী সাজানো, যাতে যে কেউ সহজে খুঁজে পেতে পারেন।</p>
-      <p>প্রকাশের আগে প্রতিটি নথি যাচাই করা হয়। অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয়, ব্যক্তিগত মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর ও বাড়ির ঠিকানার মতো সংবেদনশীল তথ্য প্রকাশ করা হয় না। কোনো তথ্য ভুল মনে হলে আমাদের ইমেইলে জানান, যাচাই করে সংশোধন করা হবে।</p>
+      <p data-i18n="crimeText1">এই বিভাগে অপরাধ-সংক্রান্ত ঘটনার যাচাই করা রিপোর্ট ও নথি প্রকাশ করা হবে — তারিখ ও এলাকা অনুযায়ী সাজানো, যাতে যে কেউ সহজে খুঁজে পেতে পারেন।</p>
+      <p data-i18n="crimeText2">প্রকাশের আগে প্রতিটি নথি যাচাই করা হয়। অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয়, ব্যক্তিগত মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর ও বাড়ির ঠিকানার মতো সংবেদনশীল তথ্য প্রকাশ করা হয় না। কোনো তথ্য ভুল মনে হলে আমাদের ইমেইলে জানান, যাচাই করে সংশোধন করা হবে।</p>
+    </div>
+  </section>
+
+  <section id="submit">
+    <h2 class="sec-title" data-i18n="submitTitle">খবর / ক্রাইম রিপোর্ট পাঠান</h2>
+    <div class="panel">
+      <p data-i18n="submitIntro">আপনার এলাকার খবর বা কোনো অপরাধের তথ্য আমাদের পাঠাতে পারেন। পাঠানো লেখা সরাসরি ওয়েবসাইটে যাবে না — আগে যাচাই করা হবে, অনুমোদিত হলেই প্রকাশ করা হবে।</p>
+      <div class="steps">
+        <div class="step"><b>1</b><h3 data-i18n="step1Title">লেখা পাঠান</h3><p data-i18n="step1Text">ফর্মে শিরোনাম, এলাকা আর বিস্তারিত লিখে পাঠিয়ে দিন। নাম-ঠিকানা দেওয়া বাধ্যতামূলক নয়।</p></div>
+        <div class="step"><b>2</b><h3 data-i18n="step2Title">যাচাই</h3><p data-i18n="step2Text">আমরা তথ্য যাচাই করব এবং সংবেদনশীল ব্যক্তিগত তথ্য থাকলে তা বাদ দেব।</p></div>
+        <div class="step"><b>3</b><h3 data-i18n="step3Title">অনুমোদন ও প্রকাশ</h3><p data-i18n="step3Text">অনুমোদিত হলেই রিপোর্টটি এই ওয়েবসাইটে বাংলা ও ইংরেজিতে প্রকাশ করা হবে।</p></div>
+      </div>
+      <p data-i18n="submitWarn">জরুরি বিপদে আগে ৯৯৯-এ কল করুন। কারও মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর, বাড়ির ঠিকানা বা অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয় পাঠাবেন না।</p>
+      <form class="submit-form" id="submitForm">
+        <div>
+          <label data-i18n="fCategory">বিভাগ বেছে নিন</label>
+          <div class="cat-row" style="margin-top:8px">
+            <label><input type="radio" name="fcat" value="crime" checked> <span data-i18n="catCrime">ক্রাইম রিপোর্ট</span></label>
+            <label><input type="radio" name="fcat" value="world"> <span data-i18n="catWorld">বিশ্ব সংবাদ</span></label>
+            <label><input type="radio" name="fcat" value="other"> <span data-i18n="fOther">অন্যান্য</span></label>
+          </div>
+        </div>
+        <div class="file-box">
+          <label for="fFiles" data-i18n="fFiles">ভিডিও / অডিও / ছবি / নথি পাঠান</label>
+          <p class="opt" data-i18n="fFilesHint">টাইপ না করে শুধু ফাইল পাঠালেই হবে। সর্বোচ্চ ১০টি ফাইল, প্রতি ফাইল 50 MB পর্যন্ত।</p>
+          <input type="file" id="fFiles" multiple
+            accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+        </div>
+        <div>
+          <label for="fHeadline"><span data-i18n="fHeadline">শিরোনাম</span> <span class="opt" data-i18n="fOptional">(ঐচ্ছিক)</span></label>
+          <input type="text" id="fHeadline" maxlength="300">
+        </div>
+        <div>
+          <label for="fDetails"><span data-i18n="fDetails">বিস্তারিত</span> <span class="opt" data-i18n="fDetailsHint">(ঐচ্ছিক — লিখতে না চাইলে ভয়েস অডিও পাঠিয়ে দিন)</span></label>
+          <textarea id="fDetails" maxlength="10000"></textarea>
+        </div>
+        <div>
+          <label for="fCountry"><span data-i18n="fCountry">দেশ / শহর</span> <span class="opt" data-i18n="fOptional2">(ঐচ্ছিক)</span></label>
+          <input type="text" id="fCountry" maxlength="200">
+        </div>
+        <div>
+          <label for="fName"><span data-i18n="fName">আপনার নাম</span> <span class="opt" data-i18n="fOptional3">(ঐচ্ছিক)</span></label>
+          <input type="text" id="fName" maxlength="200">
+        </div>
+        <div>
+          <label for="fContact"><span data-i18n="fContact">যোগাযোগ (মোবাইল বা ইমেইল)</span> <span class="opt" data-i18n="fContactHint">(ঐচ্ছিক — শুধু যাচাইয়ের জন্য, প্রকাশ করা হবে না)</span></label>
+          <input type="text" id="fContact" maxlength="200">
+        </div>
+        <div>
+          <label for="fEvidence"><span data-i18n="fEvidence">প্রমাণ বা সূত্রের লিংক</span> <span class="opt" data-i18n="fOptional4">(থাকলে)</span></label>
+          <input type="url" id="fEvidence" maxlength="1000" placeholder="https://">
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" id="fConsent" required>
+          <span data-i18n="fConsent">আমি নিশ্চিত করছি, আমার জানামতে এই তথ্য সত্য, এবং যাচাইয়ের পর প্রকাশে আমি সম্মতি দিচ্ছি।</span></label>
+        <div class="form-status" id="formStatus" role="status"></div>
+        <button class="send-btn" type="submit" id="sendBtn" data-i18n="fSend">পাঠিয়ে দিন</button>
+      </form>
     </div>
   </section>
 
   <section id="about">
-    <h2 class="sec-title">আমাদের সম্পর্কে</h2>
+    <h2 class="sec-title" data-i18n="aboutTitle">আমাদের সম্পর্কে</h2>
     <div class="panel">
-      <p><strong>World Pulse</strong> একটি বাংলা সংবাদমাধ্যম। আমরা বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ খবর, ব্রেকিং আপডেট এবং জনস্বার্থসংশ্লিষ্ট রিপোর্ট সহজ ভাষায় সবার কাছে পৌঁছে দিতে কাজ করি।</p>
-      <p>আমাদের খবর পাবেন এই ওয়েবসাইটে, Facebook পেজে এবং YouTube চ্যানেলে।</p>
+      <p data-i18n="aboutText1">World Pulse একটি বিশ্বব্যাপী সংবাদমাধ্যম। আমরা সারা বিশ্বের গুরুত্বপূর্ণ খবর, ব্রেকিং আপডেট এবং জনস্বার্থসংশ্লিষ্ট রিপোর্ট সহজ ভাষায় সবার কাছে পৌঁছে দিতে কাজ করি।</p>
+      <p data-i18n="aboutText2">আমাদের খবর পাবেন এই ওয়েবসাইটে, Facebook পেজে এবং YouTube চ্যানেলে।</p>
     </div>
   </section>
 
   <section id="contact">
-    <h2 class="sec-title">যোগাযোগ</h2>
+    <h2 class="sec-title" data-i18n="contactTitle">যোগাযোগ</h2>
     <div class="panel">
-      <p>খবরের তথ্য, সংশোধনী বা মতামত পাঠাতে ইমেইল করুন অথবা আমাদের পেজ ও চ্যানেলে যুক্ত হোন।</p>
+      <p data-i18n="contactText">খবরের তথ্য, সংশোধনী বা মতামত পাঠাতে ইমেইল করুন অথবা আমাদের পেজ ও চ্যানেলে যুক্ত হোন।</p>
       <div class="links">
-        <a class="red" href="https://www.facebook.com/WorldPulseBD/" target="_blank" rel="noopener">Facebook পেজ</a>
-        <a href="https://www.youtube.com/@WorldPulseBD" target="_blank" rel="noopener">YouTube চ্যানেল</a>
-        <a href="mailto:worldpulsebd@gmail.com">ইমেইল করুন</a>
+        <a class="red" href="https://www.facebook.com/WorldPulseBD/" target="_blank" rel="noopener" data-i18n="fbBtn">Facebook পেজ</a>
+        <a href="https://www.youtube.com/@WorldPulseBD" target="_blank" rel="noopener" data-i18n="ytBtn">YouTube চ্যানেল</a>
+        <a href="mailto:worldpulsebd@gmail.com" data-i18n="mailBtn">ইমেইল করুন</a>
       </div>
     </div>
   </section>
@@ -167,47 +262,200 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>WORLD PULSE</strong> — সত্য খবর, সবার আগে</p>
-    <p>© <span id="year"></span> World Pulse. সর্বস্বত্ব সংরক্ষিত।</p>
+    <p><strong>WORLD PULSE</strong> — <span data-i18n="tagline">সত্য খবর, সবার আগে — ২৪/৭</span></p>
+    <p>© <span id="year"></span> World Pulse. <span data-i18n="rights">সর্বস্বত্ব সংরক্ষিত।</span></p>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
-  document.getElementById('today').textContent =
-    new Date().toLocaleDateString('bn-BD', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const I18N = {
+    bn: {
+      title:'World Pulse — সত্য খবর, সবার আগে',
+      contactLabel:'যোগাযোগ:', tagline:'সত্য খবর, সবার আগে — ২৪/৭',
+      navHome:'হোম', navCrime:'ক্রাইম রিপোর্ট', navLatest:'সর্বশেষ খবর', navSubmit:'খবর পাঠান', navAbout:'আমাদের সম্পর্কে', navContact:'যোগাযোগ',
+      heroTitle:'পুরো বিশ্বের খবর,<br><span>এক জায়গায়</span>',
+      heroText:'World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।',
+      searchPh:'খবর বা রিপোর্ট খুঁজুন… যেমন: চুরি, মামলা, দুর্ঘটনা', searchBtn:'খুঁজুন',
+      catAll:'সব খবর', catCrime:'ক্রাইম রিপোর্ট', catWorld:'বিশ্ব সংবাদ',
+      latestTitle:'সর্বশেষ খবর ও রিপোর্ট',
+      emptyNone:'এখনো কোনো রিপোর্ট প্রকাশিত হয়নি', emptyNoMatch:'কিছু পাওয়া যায়নি',
+      emptyText:'শীঘ্রই এখানে যাচাই করা খবর ও ক্রাইম রিপোর্টের নথি প্রকাশ করা হবে। আমাদের Facebook পেজ ও YouTube চ্যানেলে চোখ রাখুন।',
+      crimeTitle:'ক্রাইম রিপোর্ট',
+      crimeText1:'এই বিভাগে অপরাধ-সংক্রান্ত ঘটনার যাচাই করা রিপোর্ট ও নথি প্রকাশ করা হবে — তারিখ ও এলাকা অনুযায়ী সাজানো, যাতে যে কেউ সহজে খুঁজে পেতে পারেন।',
+      crimeText2:'প্রকাশের আগে প্রতিটি নথি যাচাই করা হয়। অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয়, ব্যক্তিগত মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর ও বাড়ির ঠিকানার মতো সংবেদনশীল তথ্য প্রকাশ করা হয় না। কোনো তথ্য ভুল মনে হলে আমাদের ইমেইলে জানান, যাচাই করে সংশোধন করা হবে।',
+      submitTitle:'খবর / ক্রাইম রিপোর্ট পাঠান',
+      submitIntro:'বিশ্বের যেকোনো দেশ থেকে খবর বা অপরাধের তথ্য পাঠাতে পারেন। টাইপ করতে না চাইলে শুধু ভিডিও, অডিও, ছবি বা নথি পাঠিয়ে দিন। পাঠানো তথ্য সরাসরি ওয়েবসাইটে যাবে না — আগে যাচাই করা হবে, অনুমোদিত হলেই প্রকাশ করা হবে।',
+      step1Title:'পাঠিয়ে দিন', step1Text:'লিখে পাঠাতে পারেন, অথবা টাইপ না করে শুধু ভিডিও, অডিও, ছবি বা নথি আপলোড করে দিন। নাম দেওয়া বাধ্যতামূলক নয়।',
+      step2Title:'যাচাই', step2Text:'আমরা তথ্য যাচাই করব এবং সংবেদনশীল ব্যক্তিগত তথ্য থাকলে তা বাদ দেব।',
+      step3Title:'অনুমোদন ও প্রকাশ', step3Text:'অনুমোদিত হলেই রিপোর্টটি এই ওয়েবসাইটে বাংলা ও ইংরেজিতে প্রকাশ করা হবে।',
+      submitWarn:'জরুরি বিপদে নিজের দেশের জরুরি নম্বরে কল করুন। কারও মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর, বাড়ির ঠিকানা বা অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয় পাঠাবেন না।',
+      fCategory:'বিভাগ বেছে নিন', fOther:'অন্যান্য',
+      fFiles:'ভিডিও / অডিও / ছবি / নথি পাঠান',
+      fFilesHint:'টাইপ না করে শুধু ফাইল পাঠালেই হবে। সর্বোচ্চ ১০টি ফাইল, প্রতি ফাইল 50 MB পর্যন্ত।',
+      fHeadline:'শিরোনাম', fDetails:'বিস্তারিত',
+      fDetailsHint:'(ঐচ্ছিক — লিখতে না চাইলে ভয়েস অডিও পাঠিয়ে দিন)',
+      fCountry:'দেশ / শহর', fName:'আপনার নাম',
+      fContact:'যোগাযোগ (মোবাইল বা ইমেইল)',
+      fContactHint:'(ঐচ্ছিক — শুধু যাচাইয়ের জন্য, প্রকাশ করা হবে না)',
+      fEvidence:'প্রমাণ বা সূত্রের লিংক',
+      fOptional:'(ঐচ্ছিক)', fOptional2:'(ঐচ্ছিক)', fOptional3:'(ঐচ্ছিক)', fOptional4:'(থাকলে)',
+      fConsent:'আমি নিশ্চিত করছি, আমার জানামতে এই তথ্য সত্য, এবং যাচাইয়ের পর প্রকাশে আমি সম্মতি দিচ্ছি।',
+      fSend:'পাঠিয়ে দিন', fSending:'পাঠানো হচ্ছে…',
+      fNeedSomething:'অন্তত একটি ফাইল পাঠান, অথবা শিরোনাম/বিস্তারিত লিখুন।',
+      fTooMany:'সর্বোচ্চ ১০টি ফাইল পাঠানো যাবে।',
+      fTooBig:'একটি ফাইল 50 MB-এর বেশি বড়। ছোট করে আবার পাঠান।',
+      fDone:'ধন্যবাদ! আপনার তথ্য পৌঁছেছে। যাচাই ও অনুমোদনের পর ওয়েবসাইটে প্রকাশ করা হবে।',
+      fError:'দুঃখিত, পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+      aboutTitle:'আমাদের সম্পর্কে',
+      aboutText1:'World Pulse একটি বিশ্বব্যাপী সংবাদমাধ্যম। আমরা সারা বিশ্বের গুরুত্বপূর্ণ খবর, ব্রেকিং আপডেট এবং জনস্বার্থসংশ্লিষ্ট রিপোর্ট সহজ ভাষায় সবার কাছে পৌঁছে দিতে কাজ করি।',
+      aboutText2:'আমাদের খবর পাবেন এই ওয়েবসাইটে, Facebook পেজে এবং YouTube চ্যানেলে।',
+      contactTitle:'যোগাযোগ',
+      contactText:'খবরের তথ্য, সংশোধনী বা মতামত পাঠাতে ইমেইল করুন অথবা আমাদের পেজ ও চ্যানেলে যুক্ত হোন।',
+      fbBtn:'Facebook পেজ', ytBtn:'YouTube চ্যানেল', mailBtn:'ইমেইল করুন',
+      rights:'সর্বস্বত্ব সংরক্ষিত।', readMore:'বিস্তারিত পড়ুন →', news:'খবর',
+      cats:{crime:'ক্রাইম রিপোর্ট', world:'বিশ্ব সংবাদ'}
+    },
+    en: {
+      title:'World Pulse — True News, First',
+      contactLabel:'Contact:', tagline:'True news, first — 24/7',
+      navHome:'Home', navCrime:'Crime Reports', navLatest:'Latest News', navSubmit:'Send News', navAbout:'About Us', navContact:'Contact',
+      heroTitle:'News from the Whole World,<br><span>All in One Place</span>',
+      heroText:'World Pulse brings you the latest news, breaking updates and verified crime-report documents — open to everyone, in Bangla and English.',
+      searchPh:'Search news or reports… e.g. theft, case, accident', searchBtn:'Search',
+      catAll:'All News', catCrime:'Crime Reports', catWorld:'World News',
+      latestTitle:'Latest News & Reports',
+      emptyNone:'No reports published yet', emptyNoMatch:'Nothing found',
+      emptyText:'Verified news and crime-report documents will be published here soon. Follow our Facebook page and YouTube channel.',
+      crimeTitle:'Crime Reports',
+      crimeText1:'This section publishes verified reports and documents on crime — organised by date and area so anyone can find them easily.',
+      crimeText2:'Every document is verified before publication. Sensitive information such as the identity of a minor victim, private phone numbers, national ID numbers and home addresses is never published. If you spot an error, email us and we will verify and correct it.',
+      submitTitle:'Send News / a Crime Report',
+      submitIntro:'Send news or crime information from any country in the world. If you do not want to type, just send a video, audio, photo or document. Submissions do not go straight to the website — they are verified first and published only after approval.',
+      step1Title:'Send it in', step1Text:'Type it, or skip typing and just upload a video, audio, photo or document. Giving your name is optional.',
+      step2Title:'Verification', step2Text:'We verify the information and remove any sensitive personal details.',
+      step3Title:'Approval & publication', step3Text:'Once approved, the report is published on this website in Bangla and English.',
+      submitWarn:'In an emergency, call your country’s emergency number first. Do not send anyone’s phone number, national ID number, home address, or the identity of a minor victim.',
+      fCategory:'Choose a category', fOther:'Other',
+      fFiles:'Send video / audio / photo / document',
+      fFilesHint:'No typing needed — just send files. Up to 10 files, 50 MB each.',
+      fHeadline:'Headline', fDetails:'Details',
+      fDetailsHint:'(optional — if you do not want to type, send a voice audio instead)',
+      fCountry:'Country / City', fName:'Your name',
+      fContact:'Contact (mobile or email)',
+      fContactHint:'(optional — only for verification, never published)',
+      fEvidence:'Evidence or source link',
+      fOptional:'(optional)', fOptional2:'(optional)', fOptional3:'(optional)', fOptional4:'(if any)',
+      fConsent:'I confirm this information is true to my knowledge, and I consent to publication after verification.',
+      fSend:'Send', fSending:'Sending…',
+      fNeedSomething:'Please send at least one file, or write a headline/details.',
+      fTooMany:'You can send up to 10 files.',
+      fTooBig:'One file is larger than 50 MB. Please send a smaller file.',
+      fDone:'Thank you! Your submission has been received. It will be published after verification and approval.',
+      fError:'Sorry, sending failed. Please check your connection and try again.',
+      aboutTitle:'About Us',
+      aboutText1:'World Pulse is a worldwide news outlet. We work to bring important news from every country around the world, breaking updates and public-interest reports to everyone in simple language.',
+      aboutText2:'Follow our news on this website, our Facebook page and our YouTube channel.',
+      contactTitle:'Contact',
+      contactText:'Send news tips, corrections or feedback by email, or join our page and channel.',
+      fbBtn:'Facebook Page', ytBtn:'YouTube Channel', mailBtn:'Email Us',
+      rights:'All rights reserved.', readMore:'Read more →', news:'News',
+      cats:{crime:'Crime Report', world:'World News'}
+    }
+  };
 
-  const CATEGORIES = {crime:'ক্রাইম রিপোর্ট', bangladesh:'বাংলাদেশ', international:'আন্তর্জাতিক'};
+  let lang = localStorage.getItem('wp-lang') || 'bn';
   let reports = [], activeCat = 'all', query = '';
 
+  function t(){ return I18N[lang]; }
+  function field(r, name){
+    return (lang === 'en' && r[name + '_en']) ? r[name + '_en'] : (r[name] || '');
+  }
+
+  function applyLang(){
+    const d = t();
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (d[k]) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      el.placeholder = d[el.dataset.i18nPh] || '';
+    });
+    document.getElementById('heroTitle').innerHTML = d.heroTitle;
+    document.getElementById('today').textContent =
+      new Date().toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB',
+        {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    document.getElementById('langBn').classList.toggle('active', lang === 'bn');
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    render();
+  }
+
+  const esc = v => String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+
   function render(){
+    const d = t();
     const cards = document.getElementById('cards');
     const empty = document.getElementById('emptyState');
     const list = reports.filter(r =>
       (activeCat === 'all' || r.category === activeCat) &&
-      (!query || (r.title + ' ' + (r.summary||'') + ' ' + (r.area||'')).toLowerCase().includes(query))
+      (!query || (field(r,'title') + ' ' + field(r,'summary') + ' ' + field(r,'area') +
+                  ' ' + (r.title||'') + ' ' + (r.title_en||'')).toLowerCase().includes(query))
     );
     cards.innerHTML = list.map(r => `
       <article class="card">
-        ${r.image ? `<img src="${r.image}" alt="">` : ''}
+        ${r.image && safeUrl(r.image) ? `<img src="${safeUrl(r.image)}" alt="">` : ''}
         <div class="body">
-          <span class="tag">${CATEGORIES[r.category] || 'খবর'}</span>
-          <h3>${r.title}</h3>
-          <div class="meta">${[r.date, r.area].filter(Boolean).join(' • ')}</div>
-          <p>${r.summary || ''}</p>
-          ${r.url ? `<a class="more" href="${r.url}">বিস্তারিত পড়ুন →</a>` : ''}
+          <span class="tag">${d.cats[r.category] || d.news}</span>
+          <h3>${esc(field(r,'title'))}</h3>
+          <div class="meta">${esc([field(r,'date'), field(r,'area')].filter(Boolean).join(' • '))}</div>
+          <p>${esc(field(r,'summary'))}</p>
+          ${r.url && safeUrl(r.url) ? `<a class="more" href="${safeUrl(r.url)}">${d.readMore}</a>` : ''}
+          ${(r.file_urls || []).filter(u => safeUrl(u)).map((u,i) =>
+            `<a class="more" href="${safeUrl(u)}" target="_blank" rel="noopener">${d.readMore} ${i+1}</a>`).join(' ')}
         </div>
       </article>`).join('');
     empty.hidden = list.length > 0;
-    if (!list.length && reports.length) {
-      empty.querySelector('strong').textContent = 'কিছু পাওয়া যায়নি';
-    }
+    document.getElementById('emptyTitle').textContent =
+      reports.length ? d.emptyNoMatch : d.emptyNone;
   }
 
-  fetch('reports.json')
-    .then(r => r.ok ? r.json() : [])
-    .then(data => { reports = Array.isArray(data) ? data : []; render(); })
-    .catch(() => { reports = []; render(); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('langBn').addEventListener('click', () => {
+    lang = 'bn'; localStorage.setItem('wp-lang', lang); applyLang();
+  });
+  document.getElementById('langEn').addEventListener('click', () => {
+    lang = 'en'; localStorage.setItem('wp-lang', lang); applyLang();
+  });
+
+  const wpClient = (window.WP_CONFIG &&
+      WP_CONFIG.supabaseUrl.indexOf('__') !== 0 && window.supabase)
+    ? supabase.createClient(WP_CONFIG.supabaseUrl, WP_CONFIG.supabasePublishableKey)
+    : null;
+
+  async function loadReports(){
+    let local = [];
+    try {
+      const r = await fetch('reports.json');
+      if (r.ok) local = await r.json();
+    } catch(e) {}
+    let approved = [];
+    if (wpClient) {
+      try {
+        const {data} = await wpClient.from('published_reports')
+          .select('*').order('created_at', {ascending:false});
+        if (Array.isArray(data)) approved = data;
+      } catch(e) {}
+    }
+    reports = approved.concat(Array.isArray(local) ? local : []);
+    render();
+  }
+  loadReports();
 
   document.getElementById('filters').addEventListener('click', e => {
     if (e.target.tagName !== 'BUTTON') return;
@@ -227,6 +475,61 @@
     query = e.target.value.trim().toLowerCase();
     render();
   });
+
+  document.getElementById('submitForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = t();
+    const status = document.getElementById('formStatus');
+    const btn = document.getElementById('sendBtn');
+    const show = (msg, ok) => {
+      status.textContent = msg;
+      status.className = 'form-status ' + (ok ? 'ok' : 'err');
+    };
+    if (document.getElementById('fWebsite').value) return; // honeypot
+    const files = Array.from(document.getElementById('fFiles').files || []);
+    const headline = document.getElementById('fHeadline').value.trim();
+    const details = document.getElementById('fDetails').value.trim();
+    if (!files.length && !headline && !details) return show(d.fNeedSomething, false);
+    if (files.length > 10) return show(d.fTooMany, false);
+    if (files.some(f => f.size > 50 * 1024 * 1024)) return show(d.fTooBig, false);
+    if (!wpClient) return show(d.fError, false);
+    btn.disabled = true; btn.textContent = d.fSending;
+    try {
+      const folder = (crypto.randomUUID ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(16).slice(2));
+      const paths = [], names = [];
+      for (const f of files) {
+        const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80) || 'file';
+        const path = folder + '/' + safe;
+        const {error} = await wpClient.storage.from('submissions')
+          .upload(path, f, {contentType: f.type || undefined});
+        if (error) throw error;
+        paths.push(path); names.push(f.name);
+      }
+      const {error} = await wpClient.from('submissions').insert({
+        category: document.querySelector('input[name=fcat]:checked').value,
+        country_city: document.getElementById('fCountry').value.trim() || null,
+        headline: headline || null,
+        details: details || null,
+        sender_name: document.getElementById('fName').value.trim() || null,
+        contact: document.getElementById('fContact').value.trim() || null,
+        evidence_url: document.getElementById('fEvidence').value.trim() || null,
+        file_paths: paths,
+        file_names: names,
+        status: 'pending'
+      });
+      if (error) throw error;
+      e.target.reset();
+      document.querySelector('input[name=fcat][value=crime]').checked = true;
+      show(d.fDone, true);
+    } catch(err) {
+      show(d.fError, false);
+    } finally {
+      btn.disabled = false; btn.textContent = d.fSend;
+    }
+  });
+
+  applyLang();
 </script>
 </body>
 </html>
