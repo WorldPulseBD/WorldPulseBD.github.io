@@ -161,7 +161,12 @@
       </div>`).join('');
     box.querySelectorAll('[data-del]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        if (!confirm('এই পোস্টটি ওয়েবসাইট থেকে মুছে ফেলবেন?')) return;
+        if (btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          btn.textContent = 'নিশ্চিত? আবার চাপুন';
+          setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'মুছে ফেলুন'; }, 4000);
+          return;
+        }
         btn.disabled = true;
         const {data: row} = await client.from('submissions')
           .select('published_file_urls').eq('id', btn.dataset.del).single();
@@ -248,7 +253,12 @@
       </div>`).join('');
     box.querySelectorAll('[data-del]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        if (!confirm('এই পোস্টটি ওয়েবসাইট থেকে মুছে ফেলবেন?')) return;
+        if (btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          btn.textContent = 'নিশ্চিত? আবার চাপুন';
+          setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'মুছে ফেলুন'; }, 4000);
+          return;
+        }
         btn.disabled = true;
         const {data: row} = await client.from('submissions')
           .select('published_file_urls').eq('id', btn.dataset.del).single();
@@ -462,7 +472,12 @@
       </div>`).join('');
     box.querySelectorAll('[data-del]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        if (!confirm('এই পোস্টটি ওয়েবসাইট থেকে মুছে ফেলবেন?')) return;
+        if (btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          btn.textContent = 'নিশ্চিত? আবার চাপুন';
+          setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'মুছে ফেলুন'; }, 4000);
+          return;
+        }
         btn.disabled = true;
         const {data: row} = await client.from('submissions')
           .select('published_file_urls').eq('id', btn.dataset.del).single();

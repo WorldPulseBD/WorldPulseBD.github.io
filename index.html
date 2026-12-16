@@ -112,6 +112,14 @@
   .form-status.ok{display:block;background:#e8f7ee;border:1px solid #9fd8b4}
   .form-status.err{display:block;background:#fdecec;border:1px solid #f3b3b3}
   .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+
+  .ticker{display:none;background:var(--red);color:#fff;overflow:hidden}
+  .ticker.show{display:flex;align-items:center}
+  .ticker .label{background:#8f1218;font-weight:900;padding:8px 14px;white-space:nowrap}
+  .ticker .track{white-space:nowrap;overflow:hidden;flex:1}
+  .ticker .move{display:inline-block;padding-left:100%;animation:tick 30s linear infinite}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  footer a{color:#fff;font-weight:600;margin:0 8px}
 </style>
 </head>
 <body>
@@ -148,6 +156,9 @@
     </div>
   </nav>
 </header>
+
+<div class="ticker" id="ticker"><span class="label" data-i18n="breaking">ব্রেকিং</span>
+  <div class="track"><span class="move" id="tickerText"></span></div></div>
 
 <main class="wrap" id="home">
   <div class="hero">
@@ -221,6 +232,8 @@
 <footer>
   <div class="wrap">
     <p><strong>WORLD PULSE</strong> — <span data-i18n="tagline">সত্য খবর, সবার আগে — ২৪/৭</span></p>
+    <p><a href="submit.html" data-i18n="navInfo">আমাদেরকে তথ্য দিন</a> ·
+       <a href="admin.html" data-i18n="adminLink">এডমিন প্যানেল</a></p>
     <p>© <span id="year"></span> World Pulse. <span data-i18n="rights">সর্বস্বত্ব সংরক্ষিত।</span></p>
   </div>
 </footer>
@@ -232,7 +245,7 @@
     bn: {
       title:'World Pulse — সত্য খবর, সবার আগে',
       contactLabel:'যোগাযোগ:', tagline:'সত্য খবর, সবার আগে — ২৪/৭',
-      navHome:'হোম', navCrime:'ক্রাইম রিপোর্ট', navLatest:'সর্বশেষ খবর', navSubmit:'খবর পাঠান', navInfo:'আমাদেরকে তথ্য দিন', submitPageBtn:'আমাদেরকে তথ্য দিন →', navAbout:'আমাদের সম্পর্কে', navContact:'যোগাযোগ',
+      navHome:'হোম', navCrime:'ক্রাইম রিপোর্ট', navLatest:'সর্বশেষ খবর', navSubmit:'খবর পাঠান', navInfo:'আমাদেরকে তথ্য দিন', breaking:'ব্রেকিং', adminLink:'এডমিন প্যানেল', submitPageBtn:'আমাদেরকে তথ্য দিন →', navAbout:'আমাদের সম্পর্কে', navContact:'যোগাযোগ',
       heroTitle:'পুরো বিশ্বের খবর,<br><span>এক জায়গায়</span>',
       heroText:'World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।',
       searchPh:'খবর বা রিপোর্ট খুঁজুন… যেমন: চুরি, মামলা, দুর্ঘটনা', searchBtn:'খুঁজুন',
@@ -278,7 +291,7 @@
     en: {
       title:'World Pulse — True News, First',
       contactLabel:'Contact:', tagline:'True news, first — 24/7',
-      navHome:'Home', navCrime:'Crime Reports', navLatest:'Latest News', navSubmit:'Send News', navInfo:'Send Us Information', submitPageBtn:'Send Us Information →', navAbout:'About Us', navContact:'Contact',
+      navHome:'Home', navCrime:'Crime Reports', navLatest:'Latest News', navSubmit:'Send News', navInfo:'Send Us Information', breaking:'BREAKING', adminLink:'Admin Panel', submitPageBtn:'Send Us Information →', navAbout:'About Us', navContact:'Contact',
       heroTitle:'News from the Whole World,<br><span>All in One Place</span>',
       heroText:'World Pulse brings you the latest news, breaking updates and verified crime-report documents — open to everyone, in Bangla and English.',
       searchPh:'Search news or reports… e.g. theft, case, accident', searchBtn:'Search',
@@ -379,6 +392,9 @@
         </div>
       </article>`).join('');
     empty.hidden = list.length > 0;
+    const titles = reports.slice(0,8).map(r => field(r,'title')).filter(Boolean);
+    document.getElementById('ticker').classList.toggle('show', titles.length > 0);
+    document.getElementById('tickerText').textContent = titles.join('  •  ');
     document.getElementById('emptyTitle').textContent =
       reports.length ? d.emptyNoMatch : d.emptyNone;
   }
