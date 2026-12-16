@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Pulse — সত্য খবর, সবার আগে</title>
+<meta name="description" content="World Pulse — বাংলাদেশ ও বিশ্বের সর্বশেষ খবর, ব্রেকিং আপডেট আর ক্রাইম রিপোর্ট, ২৪/৭।">
+<meta property="og:title" content="World Pulse">
+<meta property="og:description" content="বাংলাদেশ ও বিশ্বের সর্বশেষ খবর, ব্রেকিং আপডেট আর ক্রাইম রিপোর্ট, ২৪/৭।">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --navy:#0a1f44; --navy2:#10295c; --red:#d9232e; --red2:#b3121d;
+    --bg:#f4f6fa; --card:#ffffff; --text:#16213a; --muted:#5b6b87; --line:#e2e8f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  .topbar{background:var(--navy);color:#cfe0ff;font-size:.86rem;padding:7px 0}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .topbar a{color:#fff;font-weight:600}
+
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%,#173a7d 100%);color:#fff}
+  .brand{display:flex;align-items:center;gap:16px;padding:26px 0 20px}
+  .brand img{width:74px;height:74px;border-radius:50%;background:#fff;padding:3px;object-fit:cover}
+  .brand h1{font-size:2.15rem;letter-spacing:.5px;line-height:1.1}
+  .brand h1 span{color:#ff4653}
+  .brand p{color:#cfe0ff;font-size:1rem}
+  nav{background:var(--red)}
+  nav .wrap{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:#fff;font-weight:700;padding:11px 16px;font-size:.98rem}
+  nav a:hover{background:var(--red2)}
+
+  .hero{padding:44px 0 8px;text-align:center}
+  .hero h2{font-size:2rem;line-height:1.3}
+  .hero h2 span{color:var(--red)}
+  .hero p{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:1.05rem}
+
+  .searchbox{max-width:640px;margin:26px auto 6px;display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+  .searchbox input{flex:1;border:0;outline:0;padding:14px 20px;font-size:1rem;font-family:inherit}
+  .searchbox button{border:0;background:var(--red);color:#fff;font-weight:700;padding:0 26px;font-size:1rem;font-family:inherit;cursor:pointer}
+  .searchbox button:hover{background:var(--red2)}
+
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px}
+  .filters button{border:2px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:8px 20px;font-weight:700;font-family:inherit;font-size:.95rem;cursor:pointer}
+  .filters button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  section{padding:34px 0 6px}
+  .sec-title{display:flex;align-items:center;gap:12px;font-size:1.45rem;margin-bottom:18px}
+  .sec-title::before{content:"";width:6px;height:28px;background:var(--red);border-radius:3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(10,31,68,.05);display:flex;flex-direction:column}
+  .card img{width:100%;height:180px;object-fit:cover;background:var(--navy)}
+  .card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{align-self:flex-start;background:#ffe9eb;color:var(--red2);font-weight:700;font-size:.8rem;padding:3px 12px;border-radius:999px}
+  .card h3{font-size:1.12rem;line-height:1.45}
+  .card .meta{color:var(--muted);font-size:.86rem}
+  .card p{color:var(--muted);font-size:.95rem;flex:1}
+  .card .more{color:var(--red);font-weight:700}
+  .empty{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:44px 22px;text-align:center;color:var(--muted)}
+  .empty strong{display:block;color:var(--text);font-size:1.15rem;margin-bottom:6px}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .panel p{color:var(--muted);margin-bottom:12px}
+  .panel p:last-child{margin-bottom:0}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .links a{background:var(--navy);color:#fff;font-weight:700;padding:11px 22px;border-radius:999px}
+  .links a:hover{background:var(--navy2)}
+  .links a.red{background:var(--red)}
+  .links a.red:hover{background:var(--red2)}
+
+  footer{background:var(--navy);color:#cfe0ff;margin-top:48px;padding:30px 0;text-align:center;font-size:.92rem}
+  footer strong{color:#fff}
+  @media(max-width:640px){
+    .brand h1{font-size:1.6rem}
+    .brand img{width:56px;height:56px}
+    .hero h2{font-size:1.55rem}
+    nav a{padding:10px 12px;font-size:.92rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span id="today"></span>
+    <span>যোগাযোগ: <a href="mailto:worldpulsebd@gmail.com">worldpulsebd@gmail.com</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap brand">
+    <img src="logo.png" alt="World Pulse লোগো">
+    <div>
+      <h1>WORLD <span>PULSE</span></h1>
+      <p>সত্য খবর, সবার আগে — ২৪/৭</p>
+    </div>
+  </div>
+  <nav>
+    <div class="wrap">
+      <a href="#home">হোম</a>
+      <a href="#crime">ক্রাইম রিপোর্ট</a>
+      <a href="#latest">সর্বশেষ খবর</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+      <a href="#contact">যোগাযোগ</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap" id="home">
+  <div class="hero">
+    <h2>বাংলাদেশ ও বিশ্বের খবর,<br><span>এক জায়গায়</span></h2>
+    <p>World Pulse-এ পাবেন সর্বশেষ সংবাদ, ব্রেকিং আপডেট আর যাচাই করা ক্রাইম রিপোর্টের নথি — সহজ বাংলায়, সবার জন্য উন্মুক্ত।</p>
+    <form class="searchbox" id="searchForm">
+      <input type="search" id="searchInput" placeholder="খবর বা রিপোর্ট খুঁজুন… যেমন: ঢাকা, চুরি, মামলা" aria-label="খবর খুঁজুন">
+      <button type="submit">খুঁজুন</button>
+    </form>
+    <div class="filters" id="filters">
+      <button data-cat="all" class="active">সব খবর</button>
+      <button data-cat="crime">ক্রাইম রিপোর্ট</button>
+      <button data-cat="bangladesh">বাংলাদেশ</button>
+      <button data-cat="international">আন্তর্জাতিক</button>
+    </div>
+  </div>
+
+  <section id="latest">
+    <h2 class="sec-title">সর্বশেষ খবর ও রিপোর্ট</h2>
+    <div class="grid" id="cards"></div>
+    <div class="empty" id="emptyState" hidden>
+      <strong>এখনো কোনো রিপোর্ট প্রকাশিত হয়নি</strong>
+      শীঘ্রই এখানে যাচাই করা খবর ও ক্রাইম রিপোর্টের নথি প্রকাশ করা হবে। আমাদের Facebook পেজ ও YouTube চ্যানেলে চোখ রাখুন।
+    </div>
+  </section>
+
+  <section id="crime">
+    <h2 class="sec-title">ক্রাইম রিপোর্ট</h2>
+    <div class="panel">
+      <p>এই বিভাগে অপরাধ-সংক্রান্ত ঘটনার যাচাই করা রিপোর্ট ও নথি প্রকাশ করা হবে — তারিখ ও এলাকা অনুযায়ী সাজানো, যাতে যে কেউ সহজে খুঁজে পেতে পারেন।</p>
+      <p>প্রকাশের আগে প্রতিটি নথি যাচাই করা হয়। অপ্রাপ্তবয়স্ক ভুক্তভোগীর পরিচয়, ব্যক্তিগত মোবাইল নম্বর, জাতীয় পরিচয়পত্রের নম্বর ও বাড়ির ঠিকানার মতো সংবেদনশীল তথ্য প্রকাশ করা হয় না। কোনো তথ্য ভুল মনে হলে আমাদের ইমেইলে জানান, যাচাই করে সংশোধন করা হবে।</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="sec-title">আমাদের সম্পর্কে</h2>
+    <div class="panel">
+      <p><strong>World Pulse</strong> একটি বাংলা সংবাদমাধ্যম। আমরা বাংলাদেশ ও বিশ্বের গুরুত্বপূর্ণ খবর, ব্রেকিং আপডেট এবং জনস্বার্থসংশ্লিষ্ট রিপোর্ট সহজ ভাষায় সবার কাছে পৌঁছে দিতে কাজ করি।</p>
+      <p>আমাদের খবর পাবেন এই ওয়েবসাইটে, Facebook পেজে এবং YouTube চ্যানেলে।</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec-title">যোগাযোগ</h2>
+    <div class="panel">
+      <p>খবরের তথ্য, সংশোধনী বা মতামত পাঠাতে ইমেইল করুন অথবা আমাদের পেজ ও চ্যানেলে যুক্ত হোন।</p>
+      <div class="links">
+        <a class="red" href="https://www.facebook.com/WorldPulseBD/" target="_blank" rel="noopener">Facebook পেজ</a>
+        <a href="https://www.youtube.com/@WorldPulseBD" target="_blank" rel="noopener">YouTube চ্যানেল</a>
+        <a href="mailto:worldpulsebd@gmail.com">ইমেইল করুন</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>WORLD PULSE</strong> — সত্য খবর, সবার আগে</p>
+    <p>© <span id="year"></span> World Pulse. সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('today').textContent =
+    new Date().toLocaleDateString('bn-BD', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const CATEGORIES = {crime:'ক্রাইম রিপোর্ট', bangladesh:'বাংলাদেশ', international:'আন্তর্জাতিক'};
+  let reports = [], activeCat = 'all', query = '';
+
+  function render(){
+    const cards = document.getElementById('cards');
+    const empty = document.getElementById('emptyState');
+    const list = reports.filter(r =>
+      (activeCat === 'all' || r.category === activeCat) &&
+      (!query || (r.title + ' ' + (r.summary||'') + ' ' + (r.area||'')).toLowerCase().includes(query))
+    );
+    cards.innerHTML = list.map(r => `
+      <article class="card">
+        ${r.image ? `<img src="${r.image}" alt="">` : ''}
+        <div class="body">
+          <span class="tag">${CATEGORIES[r.category] || 'খবর'}</span>
+          <h3>${r.title}</h3>
+          <div class="meta">${[r.date, r.area].filter(Boolean).join(' • ')}</div>
+          <p>${r.summary || ''}</p>
+          ${r.url ? `<a class="more" href="${r.url}">বিস্তারিত পড়ুন →</a>` : ''}
+        </div>
+      </article>`).join('');
+    empty.hidden = list.length > 0;
+    if (!list.length && reports.length) {
+      empty.querySelector('strong').textContent = 'কিছু পাওয়া যায়নি';
+    }
+  }
+
+  fetch('reports.json')
+    .then(r => r.ok ? r.json() : [])
+    .then(data => { reports = Array.isArray(data) ? data : []; render(); })
+    .catch(() => { reports = []; render(); });
+
+  document.getElementById('filters').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    activeCat = e.target.dataset.cat;
+    render();
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    query = document.getElementById('searchInput').value.trim().toLowerCase();
+    render();
+    document.getElementById('latest').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('searchInput').addEventListener('input', e => {
+    query = e.target.value.trim().toLowerCase();
+    render();
+  });
+</script>
+</body>
+</html>
