@@ -80,7 +80,7 @@
 
   <!-- Adsterra Native Banner + Banner 300x250 (approved 2026-12-19) -->
   <section aria-label="Advertisement" style="margin:28px 0" id="belowArticleAds">
-    <p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p>
+    <p style="text-align:center;font-size:10px;opacity:.45;letter-spacing:.4px;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p>
     <div id="nativeAdWrap">
     <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/6dda397f08d7c341d71e0c04969cdfdb"></script>
     <div id="container-6dda397f08d7c341d71e0c04969cdfdb"></div>
@@ -147,8 +147,8 @@ function render(){
   const paraList = String(field('summary') || '').split(/\n\s*\n/).filter(Boolean)
     .map(p => '<p>' + esc(p).replace(/\n/g,'<br>') + '</p>');
   const adAt = Math.min(2, Math.max(1, Math.floor(paraList.length / 2)));
-  const adSlot = '<div id="inArticleAd" aria-label="Advertisement" style="margin:22px 0">' +
-    '<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p></div>';
+  const adSlot = '<div id="inArticleAd" aria-label="Advertisement" style="margin:22px 0;background:#f8fafc;border:1px solid #e6e9f0;border-radius:16px;padding:14px 16px">' +
+    '<p style="text-align:center;font-size:10px;opacity:.45;letter-spacing:.4px;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p></div>';
   const paras = paraList.slice(0, adAt).join('') + adSlot + paraList.slice(adAt).join('');
   box.innerHTML = `
     <article class="article">
