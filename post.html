@@ -79,10 +79,12 @@
   <div id="content"><div class="state" data-i18n="loading">লোড হচ্ছে…</div></div>
 
   <!-- Adsterra Native Banner + Banner 300x250 (approved 2026-12-19) -->
-  <section aria-label="Advertisement" style="margin:28px 0">
+  <section aria-label="Advertisement" style="margin:28px 0" id="belowArticleAds">
     <p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p>
+    <div id="nativeAdWrap">
     <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/6dda397f08d7c341d71e0c04969cdfdb"></script>
     <div id="container-6dda397f08d7c341d71e0c04969cdfdb"></div>
+    </div>
     <div style="display:flex;justify-content:center;margin-top:18px">
       <script>
         atOptions = {
@@ -142,8 +144,12 @@ function render(){
   const files = (post.file_urls || []).filter(u => safeUrl(u));
   const cover = files.find(isImg);
   const rest = files.filter(u => u !== cover);
-  const paras = String(field('summary') || '').split(/\n\s*\n/).filter(Boolean)
-    .map(p => '<p>' + esc(p).replace(/\n/g,'<br>') + '</p>').join('');
+  const paraList = String(field('summary') || '').split(/\n\s*\n/).filter(Boolean)
+    .map(p => '<p>' + esc(p).replace(/\n/g,'<br>') + '</p>');
+  const adAt = Math.min(2, Math.max(1, Math.floor(paraList.length / 2)));
+  const adSlot = '<div id="inArticleAd" aria-label="Advertisement" style="margin:22px 0">' +
+    '<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p></div>';
+  const paras = paraList.slice(0, adAt).join('') + adSlot + paraList.slice(adAt).join('');
   box.innerHTML = `
     <article class="article">
       <div class="pad">
@@ -162,6 +168,9 @@ function render(){
       ).join('')}</div>` : ''}
       <div class="share"><button type="button" id="copyBtn">${esc(d.share)}</button></div>
     </article>`;
+  const slot = document.getElementById('inArticleAd');
+  const nativeWrap = document.getElementById('nativeAdWrap');
+  if (slot && nativeWrap) slot.appendChild(nativeWrap);
   document.getElementById('copyBtn').addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(location.href);
       e.target.textContent = d.copied; } catch(err) {}

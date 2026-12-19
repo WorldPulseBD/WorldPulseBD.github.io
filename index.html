@@ -207,7 +207,7 @@
   </section>
 
   <!-- Adsterra Native Banner (approved 2026-12-19) -->
-  <section aria-label="Advertisement" style="margin:24px 0">
+  <section aria-label="Advertisement" style="margin:24px 0" id="nativeAdSection">
     <p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 6px">বিজ্ঞাপন · Advertisement</p>
     <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/6dda397f08d7c341d71e0c04969cdfdb"></script>
     <div id="container-6dda397f08d7c341d71e0c04969cdfdb"></div>
@@ -445,6 +445,12 @@
         </div>
       </article>`;
     }).join('');
+    const nativeSec = document.getElementById('nativeAdSection');
+    if (nativeSec && cards.children.length > 6) {
+      nativeSec.style.gridColumn = '1 / -1';
+      nativeSec.style.margin = '6px 0';
+      cards.insertBefore(nativeSec, cards.children[6]);
+    }
     empty.hidden = list.length > 0;
     const titles = reports.slice(0,8).map(r => field(r,'title')).filter(Boolean);
     document.getElementById('ticker').classList.toggle('show', titles.length > 0);
